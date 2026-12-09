@@ -78,18 +78,21 @@ That frustration became StreamAlive, which I co-founded in 2021 with Tina and wi
 
 I organize my life and work around three values: curiosity, humility and empathy.
 
-### Timeline
+### Journey map ("Where am I joining from?")
 
-*[Runs down the right-hand side of the story on desktop, below it on phones.]*
+*[Full width below the story text. A dark Magic Maps-style map: pins drop in order with arcs between them, a chat-style bubble labels the current stop, and the list below doubles as the legend. Birth year and school years are left off on purpose.]*
 
-- Bombay
-- Dubai
-- 1989–93 · IIT Madras
-- 1993–95 · IIM Calcutta
-- 1998–2005 · Dubai
-- 2005 · Chennai
-- 2013 · United States
-- 2021 · StreamAlive
+**Heading:** Where am I joining from?
+
+1. Bombay · Born here
+2. Dubai · School years
+3. Madras · IIT Madras · 1989–93
+4. Calcutta · IIM Calcutta · 1993–95
+5. Dubai · Lintas, then Initiative Media · 1998–2005
+6. Chennai · Vembu Technologies, founding team · 2005–10
+7. Chennai · Eyes and Feet, then Unmetric · 2010–13
+8. New Jersey · Unmetric USA · 2013–19
+9. New Jersey · StreamAlive · 2021 to now
 
 **Link:** Curiosity usually wins. I write about where it leads in my newsletter. Sign up → https://npat.substack.com
 

@@ -331,17 +331,39 @@ a.shot { display: block; }
 }
 @media (max-width: 640px) { .credit[aria-hidden="true"] { display: none; } .media-book { margin-bottom: var(--space-24); } }
 
-/* ---------- Story timeline (decision 42) ---------- */
-.split-story { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(260px, 400px); justify-content: space-between; gap: var(--space-56); align-items: start; }
-.timeline { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-.timeline li { display: grid; grid-template-columns: 7.5em 1fr; align-items: baseline; gap: var(--space-16); padding: 18px 0; border-top: 1px solid var(--line); }
-.timeline .when { font-size: var(--text-label); font-weight: 600; letter-spacing: 0.069em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.timeline .where { font-size: var(--text-subheading); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
-.timeline li:last-child .where { color: var(--label); }
-@media (max-width: 1000px) {
-  .split-story { grid-template-columns: 1fr; gap: var(--space-40); }
-  .timeline { max-width: var(--measure); }
-}
+/* ---------- Story journey map: "Where am I joining from?" (replaces decision 42 timeline) ---------- */
+.journey { margin: var(--space-56) 0 0; max-width: 1120px; }
+.jy-win { background: #0e1626; color: #fff; border: 1px solid var(--ink); }
+.jy-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 32px) 0; }
+.jy-q { margin: 0; font-weight: 600; font-size: clamp(1.125rem, 1rem + 0.8vw, 1.625rem); letter-spacing: -0.01em; }
+.jy-replay { font: inherit; font-size: var(--text-label); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: var(--radius-pill); padding: 6px 14px; cursor: pointer; }
+.jy-replay:hover { border-color: #fff; }
+.jy-map { position: relative; }
+.jy-svg { display: block; width: 100%; height: clamp(300px, 40vw, 470px); }
+.jy-land { fill: #2a3b55; stroke: #3a4d6b; stroke-width: .6; }
+.jy-grat { fill: none; stroke: rgba(255,255,255,.05); }
+.jy-arc { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1.6; stroke-linecap: round; }
+.jy-dot { fill: #fff; stroke: #0e1626; stroke-width: 2; }
+.jy-pin.is-live .jy-dot { fill: var(--pink); stroke: #fff; }
+.jy-pin.is-now .jy-dot { fill: var(--pink); stroke: #fff; }
+.jy-halo { fill: rgba(255,0,100,.25); animation: jy-pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes jy-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.jy-pin-in { transform-box: fill-box; transform-origin: center; }
+@keyframes jy-drop { from { transform: translateY(-18px) scale(.3); opacity: 0; } }
+.jy-bubble { position: absolute; transform: translate(14px, -50%); background: #fff; color: var(--ink); border-radius: 10px; padding: 8px 12px; max-width: min(320px, 60%); box-shadow: 0 6px 20px rgba(0,0,0,.35); font-size: var(--text-small); line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.jy-bubble.to-left { transform: translate(calc(-100% - 14px), -50%); }
+.jy-bubble.is-in { opacity: 1; }
+.jy-bubble b { display: block; font-weight: 700; }
+.jy-bubble span { color: var(--ink-3); }
+.jy-stops { list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-40); border-bottom: 1px solid var(--line); }
+.jy-stops li { padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; transition: color .2s; }
+.jy-stops .where { display: block; font-weight: 600; font-size: var(--text-body); letter-spacing: -0.01em; }
+.jy-stops .what { display: block; color: var(--muted); font-size: var(--text-small); }
+.jy-stops li.is-on .where { color: var(--label); }
+.jy-stops li:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 900px) { .jy-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .jy-stops { grid-template-columns: 1fr; } .jy-bubble { max-width: 70%; } }
+@media (prefers-reduced-motion: reduce) { .jy-halo { animation: none; } }
 
 /* NPAT stamp: the four-square mark beside the npat.life link (footer only) */
 .npat-link { display: inline-flex; align-items: center; gap: 8px; }
