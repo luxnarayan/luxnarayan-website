@@ -140,24 +140,15 @@
     <p class="label">02 · StreamAlive</p>
     <h2>Unmute the audience.</h2>
     <p class="statement">StreamAlive makes presentations conversations.</p>
-    <figure class="shot shot-wide">
-      <img src="assets/streamalive-demo.jpg" width="1738" height="920" loading="lazy" alt="StreamAlive in a live meeting: answers typed into the chat appear on the shared screen as a word cloud.">
+    <figure class="shot shot-wide sa-demo">
+      <iframe src="demo/magic-maps.html" title="StreamAlive Magic Maps demo: people type their city in the meeting chat and pins drop on a globe" loading="lazy" scrolling="no"></iframe>
+      <figcaption>A live demo. Type your city in the chat and drop your own pin.</figcaption>
     </figure>
+    <script>addEventListener("message",function(e){if(e.data&&e.data.saDemoHeight){var f=document.querySelector(".sa-demo iframe");if(f)f.style.height=Math.ceil(e.data.saDemoHeight)+"px";}});</script>
     <div class="pair">
       <p class="lead">It turns the chat in a live session into real-time visuals: polls, word clouds, maps and quizzes.</p>
       <p class="lead quiet">It runs on the chat people are already in. No QR code, no second app, no phone.</p>
     </div>
-    <figure class="shot shot-wide sa-globe">
-      <div class="sa-win">
-        <div class="sa-win-bar"><span></span><span></span><span></span><b>Magic Maps</b></div>
-        <div class="sa-win-body">
-          <p class="sa-q">Where are you joining from?</p>
-          <p class="sa-count" aria-hidden="true"><span id="saCount">0</span> places</p>
-          <canvas id="saGlobe" role="img" aria-label="A turning globe. Pink pins drop on it one by one as people in a live session type where they're joining from."></canvas>
-        </div>
-      </div>
-      <figcaption>Magic Maps. Everyone types their city into the chat, and the room shows up on a turning globe.</figcaption>
-    </figure>
     <ul class="grid grid-3 lines">
       <li class="cell">Most webinars are borinars.</li>
       <li class="cell">The phone is a weapon of mass distraction.</li>
@@ -339,36 +330,5 @@
     </p>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
-<script defer>
-addEventListener("DOMContentLoaded",function(){
-  var cv=document.getElementById("saGlobe"); if(!cv||!window.d3) return;
-  var ctx=cv.getContext("2d"), out=document.getElementById("saCount");
-  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // [lon, lat] for cities a typical session might show
-  var P=[[-74,40.7],[-0.1,51.5],[72.9,19.1],[77.6,13],[80.3,13.1],[55.3,25.2],[-122.4,37.8],[-79.4,43.7],[151.2,-33.9],[103.8,1.35],[139.7,35.7],[2.35,48.9],[13.4,52.5],[30.5,50.45],[36.8,-1.3],[3.4,6.5],[18.4,-33.9],[-46.6,-23.5],[-58.4,-34.6],[-99.1,19.4],[-87.6,41.9],[-71.1,42.4],[-122.3,47.6],[-118.2,34],[-3.7,40.4],[12.5,41.9],[4.9,52.4],[21,52.2],[28.9,41],[31.2,30],[46.7,24.7],[67,24.9],[90.4,23.8],[100.5,13.75],[106.8,-6.2],[121,14.6],[126.98,37.57],[174.8,-36.85],[-123.1,49.3],[-6.3,53.35],[88.4,22.6],[78.5,17.4]];
-  var land=null, rot=-20, shown=0, t0=0, W=0, H=0, R=0, proj=d3.geoOrthographic().clipAngle(90), path=d3.geoPath(proj,ctx), grat=d3.geoGraticule10();
-  function size(){var r=cv.getBoundingClientRect(), d=devicePixelRatio||1; W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); R=Math.min(W,H)/2-8; proj.scale(R).translate([W/2,H/2]);}
-  function draw(){
-    proj.rotate([rot,-12]); ctx.clearRect(0,0,W,H);
-    var g=ctx.createRadialGradient(W/2-R*.35,H/2-R*.35,R*.1,W/2,H/2,R); g.addColorStop(0,"#3d8be0"); g.addColorStop(1,"#123e7a");
-    ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle=g; ctx.fill();
-    ctx.beginPath(); path(grat); ctx.strokeStyle="rgba(255,255,255,.08)"; ctx.lineWidth=1; ctx.stroke();
-    if(land){ctx.beginPath(); path(land); ctx.fillStyle="#7fb069"; ctx.fill(); ctx.strokeStyle="rgba(20,60,30,.35)"; ctx.lineWidth=.6; ctx.stroke();}
-    var c=proj.invert([W/2,H/2]);
-    for(var i=0;i<shown;i++){ if(d3.geoDistance(P[i],c)>1.5) continue; var xy=proj(P[i]);
-      ctx.beginPath(); ctx.arc(xy[0],xy[1],5.5,0,7); ctx.fillStyle="#ff0064"; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle="#fff"; ctx.stroke(); }
-    if(out) out.textContent=shown;
-  }
-  function tick(t){ if(!t0) t0=t; rot+=0.12; var n=Math.min(P.length,Math.floor((t-t0)/650)); if(n>=P.length && t-t0>P.length*650+6000){t0=t;n=0;} shown=n; draw(); if(run) requestAnimationFrame(tick); }
-  var run=false;
-  size(); addEventListener("resize",function(){size();draw();});
-  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then(function(r){return r.json()}).then(function(w){land=topojson.feature(w,w.objects.land); if(still){shown=P.length; rot=-60;} draw();});
-  if(still){shown=P.length; draw(); return;}
-  new IntersectionObserver(function(e){ var v=e[0].isIntersecting; if(v&&!run){run=true;requestAnimationFrame(tick);} else if(!v) run=false; },{threshold:.2}).observe(cv);
-});
-</script>
 </body>
 </html>

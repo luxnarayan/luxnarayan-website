@@ -1,0 +1,1 @@
+var e=()=>document.documentElement.dataset.platform===`zoom`?`zoom`:`teams`;function t(e){document.documentElement.dataset.platform=e;try{localStorage.setItem(`sa-platform`,e)}catch{}document.dispatchEvent(new CustomEvent(`sa:platform`,{detail:e}))}var n={teams:`Type a message`,zoom:`Type message here…`};export{e as n,t as r,n as t};
