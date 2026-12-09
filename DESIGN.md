@@ -197,8 +197,8 @@ Cells stack into one column on phones, each with a hairline above.
 ### Clip row
 The comedy clip. A full-width row on the yellow section with hairlines above and below: the clip title in Inter 600 at statement size, itself the link to YouTube with a trailing →, and the **Mildly NSFW** tag directly beside it (label style, Ink fill, Yellow text, pill). It is a link, never an embedded player.
 
-### Story timeline
-A hairline list beside the story's reading column, filling the right-hand side on desktop and sitting below the text on phones. Each row: the dates in label style (muted) and the place in subheading size. The last row, StreamAlive, takes the label colour. No rail, dots or icons.
+### Story journey map
+Replaces the hairline timeline (Dec 9, 2026). Full width under the story text, max 1120px. A dark window (#0e1626) titled "Where am I joining from?", echoing StreamAlive's Magic Maps question. Natural Earth map, land #2a3b55. Pins drop in order as the section scrolls into view, joined by white flight-style arcs; the current pin is pink with a pulse, and a white chat-style bubble names it. The 9 stops sit below as a 3-column hairline list (2 on tablets, 1 on phones) that also works as clickable legend; the active stop takes the label colour. Replay button after the run. Reduced motion shows the final state. Code: assets/journey.js.
 
 ### Footer
 On Ink. Monogram, one line of small text, three ghost links. A Rule Dark hairline above.
