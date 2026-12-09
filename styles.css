@@ -380,16 +380,7 @@ a.shot { display: block; }
 .nl-lede{margin:20px 0 0;max-width:34em}
 @media(max-width:860px){.nl-split{grid-template-columns:minmax(0,1fr);gap:28px}}
 
-/* Magic Maps globe (StreamAlive section) */
-.sa-globe { border: 0; }
-.sa-win { background: #0d1626; border: 1px solid var(--ink); }
-.sa-win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--ink); font-size: var(--text-label); }
-.sa-win-bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--rule); }
-.sa-win-bar b { margin-left: 10px; font-weight: 600; color: var(--ink-3); }
-.sa-win-body { position: relative; padding: clamp(18px, 3vw, 32px); }
-.sa-q { margin: 0; color: #fff; font-weight: 600; font-size: clamp(1.125rem, 1rem + 0.8vw, 1.625rem); letter-spacing: -0.01em; }
-.sa-count { position: absolute; top: clamp(18px, 3vw, 32px); right: clamp(18px, 3vw, 32px); margin: 0; color: var(--mist); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
-.sa-count span { color: #fff; font-weight: 600; }
-#saGlobe { display: block; width: 100%; height: clamp(300px, 42vw, 480px); margin-top: var(--space-16); }
-.sa-globe figcaption { margin-top: var(--space-16); color: var(--muted); font-size: var(--text-small); }
-@media (max-width: 560px) { .sa-count { position: static; margin-top: 4px; } }
+/* StreamAlive Magic Maps demo (iframe of demo/magic-maps.html, built from streamalive.com) */
+.sa-demo { border: 0; }
+.sa-demo iframe { display: block; width: 100%; height: 640px; border: 0; background: transparent; }
+.sa-demo figcaption { margin-top: var(--space-16); color: var(--muted); font-size: var(--text-small); }

@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/looks.Cj5QbyM1.js","_astro/util.CvKyDmAD.js","_astro/visualizers.Do96IlST.js","_astro/text.BEQXuUQ-.js","_astro/preload-helper.oCYlU9a4.js","_astro/timed-quiz.0z5Hmz2n.js","_astro/qa.BFRwvKKE.js","_astro/quiz.DYZtkcoz.js","_astro/tiles.CP7B85cr.js","_astro/wordcloud.BfbvdDJk.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./defer.H4XbP2gp.js";import{t}from"./preload-helper.oCYlU9a4.js";e(`[data-lk]`,()=>t(()=>import(`./looks.Cj5QbyM1.js`).then(e=>e.initLooks()),__vite__mapDeps([0,1,2,3,4,5,6,7,8,9])));
