@@ -373,3 +373,9 @@ a.shot { display: block; }
 .nl-row .btn{border:0;cursor:pointer;min-height:56px;font-family:inherit}
 .nl-note{margin:0;font-size:var(--text-small);color:var(--muted)}
 .cell .nl-form{margin-top:var(--space-16)}
+
+/* Newsletter: heading left, signup right */
+.nl-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+.nl-split h2{margin-top:0}
+.nl-lede{margin:20px 0 0;max-width:34em}
+@media(max-width:860px){.nl-split{grid-template-columns:minmax(0,1fr);gap:28px}}
