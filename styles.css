@@ -342,3 +342,7 @@ a.shot { display: block; }
   .split-story { grid-template-columns: 1fr; gap: var(--space-40); }
   .timeline { max-width: var(--measure); }
 }
+
+/* NPAT stamp: the four-square mark beside the npat.life link (footer only) */
+.npat-link { display: inline-flex; align-items: center; gap: 8px; }
+.npat-link .npat-mark { flex: none; }
