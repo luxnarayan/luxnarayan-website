@@ -359,3 +359,6 @@ a.shot { display: block; }
 .on-sa .lines .cell::before { content: ""; display: block; width: 28px; height: 12px; border-radius: 28px 28px 0 0; margin-bottom: 14px; background: var(--dot, var(--blue)); }
 .on-sa .lines .cell:nth-child(2) { --dot: var(--yellow); }
 .on-sa .lines .cell:nth-child(3) { --dot: var(--pink); }
+
+/* NPAT blocks logo, only in the book card */
+.npat-blocks { display: block; width: 240px; max-width: 100%; height: auto; margin: var(--space-8) 0 var(--space-16); }
