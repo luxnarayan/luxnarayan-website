@@ -362,3 +362,14 @@ a.shot { display: block; }
 
 /* NPAT blocks logo, only in the book card */
 .npat-blocks { display: block; width: 240px; max-width: 100%; height: auto; margin: var(--space-8) 0 var(--space-16); }
+
+/* Newsletter sign-up form (posts to Substack) */
+.nl-form{display:flex;flex-direction:column;gap:10px;margin-top:var(--space-40);max-width:640px}
+.nl-form label{font-size:var(--text-small);font-weight:600}
+.nl-row{display:flex;flex-wrap:wrap;gap:12px}
+.nl-row input{flex:1 1 260px;min-height:56px;padding:0 22px;border:1px solid var(--fg);border-radius:999px;background:transparent;color:var(--fg);font:inherit;font-size:1rem}
+.nl-row input::placeholder{color:var(--muted)}
+.nl-row input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.nl-row .btn{border:0;cursor:pointer;min-height:56px;font-family:inherit}
+.nl-note{margin:0;font-size:var(--text-small);color:var(--muted)}
+.cell .nl-form{margin-top:var(--space-16)}
