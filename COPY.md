@@ -91,7 +91,7 @@ I organize my life and work around three values: curiosity, humility and empathy
 - 2013 · United States
 - 2021 · StreamAlive
 
-**Link:** I tell more stories like this in my newsletter. Sign up → https://npat.substack.com
+**Link:** Curiosity usually wins. I write about where it leads in my newsletter. Sign up → https://npat.substack.com
 
 ---
 
