@@ -20,7 +20,7 @@ Facts for building the site. Everything here is confirmed by Lux or taken from h
 ## Who he is
 
 - Full name: Lakshmanan "Lux" Narayan. He goes by Lux.
-- Founder and CEO of StreamAlive.
+- Co-founder and CEO of StreamAlive.
 - Based in Basking Ridge, New Jersey.
 - One-line bio on his current link page: "Founder | TED Speaker | Author | Interactive Presenter | Wannabee Comedian"
 - The 3 values he organizes his life and work around: curiosity, humility, empathy.
@@ -33,10 +33,10 @@ Facts for building the site. Everything here is confirmed by Lux or taken from h
 - His grandfather started the first public-speaking school in Madras (now Chennai) in the early 1970s. Lux counts him as his first teacher in presenting.
 - 1998–2005: advertising and media in Dubai, at Lintas and then Initiative Media. He also taught at 2 Dubai universities during this time.
 - 2005: moved to Chennai as part of the founding team at Vembu Technologies, a data backup software company. (Use this exact wording. Do not call him a co-founder of Vembu.)
-- Founded Unmetric, a social media intelligence company. Moved to the US in 2013. Unmetric was acquired by Cision in late 2019.
+- Co-founded Unmetric, a social media intelligence company. Moved to the US in 2013. Unmetric was acquired by Cision in late 2019.
 - 2020: wrote his book, "Name, Place, Animal, Thing".
 - While learning about publishing he took 6 paid courses across 56 livestreams. Every presenter either droned through slides, ignored the chat, or sent the audience to their phones, while the chat was on fire. That frustration became the idea for StreamAlive.
-- 2021: founded StreamAlive with Tina Lyngdoh and Joe Varghese. Joe was his classmate at both IIT and IIM.
+- 2021: co-founded StreamAlive with Tina Lyngdoh and Joe Varghese. Joe was his classmate at both IIT and IIM.
 
 ## StreamAlive
 

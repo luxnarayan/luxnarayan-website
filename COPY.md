@@ -12,9 +12,9 @@ Draft copy for review. Nothing is built yet.
 
 ## Search settings
 
-**Page title:** Lux Narayan | Founder of StreamAlive, TED Speaker, Author
+**Page title:** Lux Narayan | Co-founder of StreamAlive, TED Speaker, Author
 
-**Meta description:** Lux Narayan is the founder and CEO of StreamAlive, a TED speaker and the author of Name, Place, Animal, Thing. Read his story and get his newsletter.
+**Meta description:** Lux Narayan is the co-founder and CEO of StreamAlive, a TED speaker and the author of Name, Place, Animal, Thing. Read his story and get his newsletter.
 
 **Where the name appears:** page title, meta description, main headline, the first line of the story (both "Lakshmanan Narayan" and "Lux"), and the footer.
 
@@ -40,7 +40,7 @@ I'm Lux Narayan. My work is getting a room to react.
 
 ### Opening lines
 
-I'm the founder and CEO of StreamAlive, a TED speaker, the author of *Name, Place, Animal, Thing*, and a wannabee comedian. On every one of those stages I'm after the same thing: an audience that takes part instead of sitting through it.
+I'm the co-founder and CEO of StreamAlive, a TED speaker, the author of *Name, Place, Animal, Thing*, and a wannabee comedian. On every one of those stages I'm after the same thing: an audience that takes part instead of sitting through it.
 
 I write about that, and about living and mining stories, in my newsletter.
 
@@ -70,11 +70,11 @@ I was born in Bombay and went to middle and high school in Dubai. My first teach
 
 I studied at IIT Madras, then did my MBA at IIM Calcutta, where I met Tina Lyngdoh, my wife and my co-founder.
 
-From 1998 to 2005 I worked in advertising and media in Dubai, at Lintas and then Initiative Media, and taught at two Dubai universities during those years. In 2005 I moved to Chennai as part of the founding team at Vembu Technologies, a data backup software company. Later I founded Unmetric, a social media intelligence company, and moved to the US in 2013. Cision acquired Unmetric in late 2019.
+From 1998 to 2005 I worked in advertising and media in Dubai, at Lintas and then Initiative Media, and taught at two Dubai universities during those years. In 2005 I moved to Chennai as part of the founding team at Vembu Technologies, a data backup software company. Later I co-founded Unmetric, a social media intelligence company, and moved to the US in 2013. Cision acquired Unmetric in late 2019.
 
 In 2020 I wrote a book. To learn about publishing I took 6 paid courses across 56 livestreams. Every presenter either droned through slides, ignored the chat, or sent the audience to their phones. All the while, the chat was on fire.
 
-That frustration became StreamAlive, which I founded in 2021 with Tina and with Joe Varghese, my classmate at both IIT and IIM.
+That frustration became StreamAlive, which I co-founded in 2021 with Tina and with Joe Varghese, my classmate at both IIT and IIM.
 
 I organize my life and work around three values: curiosity, humility and empathy.
 
@@ -245,7 +245,7 @@ This is my personal newsletter, on Substack. Subscribers get:
 
 ## Footer
 
-Lux Narayan · Founder and CEO of StreamAlive · Basking Ridge, New Jersey
+Lux Narayan · Co-founder and CEO of StreamAlive · Basking Ridge, New Jersey
 
 Newsletter → https://npat.substack.com
 LinkedIn → https://www.linkedin.com/in/luxnarayan/
