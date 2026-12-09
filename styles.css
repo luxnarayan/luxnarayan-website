@@ -346,3 +346,16 @@ a.shot { display: block; }
 /* NPAT stamp: the four-square mark beside the npat.life link (footer only) */
 .npat-link { display: inline-flex; align-items: center; gap: 8px; }
 .npat-link .npat-mark { flex: none; }
+
+/* StreamAlive section: borrows streamalive.com's light ground and its blue / yellow / pink waves (the "A" icon's colours) */
+.on-sa { --bg: #f7f5f0; --fg: var(--ink); --muted: var(--ink-3); --line: var(--rule); --label: var(--pink-ink); --underline: var(--pink); position: relative; }
+.on-sa { padding-top: 0; }
+.sa-waves { height: clamp(56px, 8vw, 110px); border-bottom: 1px solid var(--ink); overflow: hidden; margin-bottom: var(--section-pad); }
+.sa-waves svg { display: block; width: 100%; height: 100%; }
+.sa-waves .w { transform-box: fill-box; transform-origin: 50% 100%; animation: sa-breathe 5s ease-in-out infinite; }
+.sa-waves .w-b { animation-delay: -1.2s; } .sa-waves .w-p { animation-delay: -2.4s; } .sa-waves .w-b2 { animation-delay: -3.1s; } .sa-waves .w-y2 { animation-delay: -0.6s; }
+@keyframes sa-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+@media (prefers-reduced-motion: reduce) { .sa-waves .w { animation: none; } }
+.on-sa .lines .cell::before { content: ""; display: block; width: 28px; height: 12px; border-radius: 28px 28px 0 0; margin-bottom: 14px; background: var(--dot, var(--blue)); }
+.on-sa .lines .cell:nth-child(2) { --dot: var(--yellow); }
+.on-sa .lines .cell:nth-child(3) { --dot: var(--pink); }
