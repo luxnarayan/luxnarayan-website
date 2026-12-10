@@ -21,7 +21,7 @@
   function size() {
     var r = cv.getBoundingClientRect(); dpr = devicePixelRatio || 1; W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    proj.scale(W * 0.7);
+    proj.scale(W * 0.6);
     draw();
   }
   function aim(c) {
@@ -35,9 +35,9 @@
     ctx.fillStyle = "#0e1626"; ctx.fillRect(0, 0, W, H);
     ctx.beginPath(); path(land); ctx.fillStyle = "#2a3b55"; ctx.fill();
     for (var k = 0; k < S.length; k++) { // quiet dots for every place
-      var q = proj(S[k]); ctx.beginPath(); ctx.arc(q[0], q[1], 1.8, 0, 7); ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.fill();
+      var q = proj(S[k]); ctx.beginPath(); ctx.arc(q[0], q[1], 2.5, 0, 7); ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.fill();
     }
-    ctx.beginPath(); ctx.arc(W / 2, H / 2, 4, 0, 7); ctx.fillStyle = "#ff0064"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 6, 0, 7); ctx.fillStyle = "#ff0064"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
   }
   function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
   function show(n) {
