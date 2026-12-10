@@ -14,7 +14,7 @@ Draft copy for review. Nothing is built yet.
 
 **Page title:** Lux Narayan | Co-founder of StreamAlive, TED Speaker, Author
 
-**Meta description:** Lux Narayan is the co-founder and CEO of StreamAlive, a TED speaker and the author of Name, Place, Animal, Thing. Read his story and get his newsletter.
+**Meta description:** Lux Narayan is co-founder and CEO of StreamAlive, a TED speaker and the author of Name, Place, Animal, Thing. Read his story and get his newsletter.
 
 **Where the name appears:** page title, meta description, main headline, the first line of the story (both "Lakshmanan Narayan" and "Lux"), and the footer.
 
