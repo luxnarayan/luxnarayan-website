@@ -332,10 +332,10 @@ a.shot { display: block; }
 @media (max-width: 640px) { .credit[aria-hidden="true"] { display: none; } .media-book { margin-bottom: var(--space-24); } }
 
 /* ---------- Story places widget (replaces the journey map, Dec 10 2026) ---------- */
-.split-story { display: grid; grid-template-columns: minmax(0, var(--measure)) 220px; justify-content: space-between; gap: var(--space-56); align-items: start; }
-.places { margin: 6px 0 0; width: 220px; }
-.pl-map { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; }
-.pl-cap { display: block; margin-top: 8px; font-size: var(--text-label); line-height: 1.4; color: var(--muted); opacity: 0; transition: opacity .25s ease; }
+.split-story { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(300px, 400px); justify-content: space-between; gap: var(--space-56); align-items: start; }
+.places { margin: 6px 0 0; width: 100%; max-width: 400px; }
+.pl-map { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; }
+.pl-cap { display: block; margin-top: 12px; font-size: var(--text-body); line-height: 1.4; color: var(--muted); opacity: 0; transition: opacity .25s ease; }
 .pl-cap.is-in { opacity: 1; }
 .pl-where { font-weight: 600; color: var(--fg); }
 .pl-where::after { content: " · "; font-weight: 400; color: var(--muted); }

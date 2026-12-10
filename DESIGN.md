@@ -198,7 +198,7 @@ Cells stack into one column on phones, each with a hairline above.
 The comedy clip. A full-width row on the yellow section with hairlines above and below: the clip title in Inter 600 at statement size, itself the link to YouTube with a trailing →, and the **Mildly NSFW** tag directly beside it (label style, Ink fill, Yellow text, pill). It is a link, never an embedded player.
 
 ### Story places widget
-Replaces the timeline and the larger journey map (Dec 10, 2026; Lux found both too big and self-important). A 220px card beside the story's reading column: a small dark map (16:9, #0e1626 sea, #2a3b55 land, 6px radius) that pans between places with a fixed pink pin at the centre and faint dots for every place, plus one label-size caption under it ("Dubai · Advertising"). Loops quietly, pauses off-screen, shows New Jersey only under reduced motion. No years. Code: assets/places.js.
+Replaces the timeline and the larger journey map (Dec 10, 2026; Lux found both too big and self-important). A card up to 400px wide beside the story's reading column: a dark map (4:3, #0e1626 sea, #2a3b55 land, 8px radius) that pans between places with a fixed pink pin at the centre and faint dots for every place, plus one body-size caption under it ("Dubai · Advertising"). Loops quietly, pauses off-screen, shows New Jersey only under reduced motion. No years. Code: assets/places.js.
 
 ### Footer
 On Ink. Monogram, one line of small text, three ghost links. A Rule Dark hairline above.
