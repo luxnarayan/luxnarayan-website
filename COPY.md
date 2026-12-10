@@ -40,7 +40,7 @@ I'm Lux Narayan. My work is getting a room to react.
 
 ### Opening lines
 
-I'm the co-founder and CEO of StreamAlive, a TED speaker, the author of *Name, Place, Animal, Thing*, and a wannabee comedian. On every one of those stages I'm after the same thing: an audience that takes part instead of sitting through it.
+I'm a co-founder at StreamAlive, a TED speaker, the author of *Name, Place, Animal, Thing*, and a wannabee comedian. On every one of those stages I'm after the same thing: an audience that takes part instead of sitting through it.
 
 I write about that, and about living and mining stories, in my newsletter.
 
