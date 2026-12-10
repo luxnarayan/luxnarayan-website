@@ -46,10 +46,9 @@
   function stacked() { return getComputedStyle(story).gridTemplateColumns.split(" ").length < 2; }
   function onScroll() { // desktop: the reader's scroll through the story drives the stop
     if (stacked()) return;
-    var r = story.getBoundingClientRect(), vh = innerHeight;
-    var start = vh * 0.55, end = fig.offsetTop - story.offsetTop + fig.offsetHeight; // finish just before the widget unsticks
-    var stick = parseFloat(getComputedStyle(fig).top) || 0, endTop = stick + fig.offsetHeight - r.height + 24;
-    var prog = (start - r.top) / Math.max(1, start - endTop);
+    var r = fig.getBoundingClientRect(), vh = innerHeight;
+    var start = vh * 0.8, end = -0.25 * r.height; // play while the widget scrolls through the screen
+    var prog = (start - r.top) / (start - end);
     go(Math.max(0, Math.min(C.length - 1, Math.floor(prog * C.length))));
   }
   function loop() { // phones: the story sits above the widget, so step on a timer while it's on screen
