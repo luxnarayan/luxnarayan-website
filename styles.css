@@ -334,13 +334,14 @@ a.shot { display: block; }
 /* ---------- Story places widget (Dec 10 2026): map + 3-row list that steps as you scroll the story ---------- */
 .split-story { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(300px, 400px); justify-content: space-between; gap: var(--space-56); align-items: start; }
 .places { margin: 6px 0 0; width: 100%; max-width: 400px; position: sticky; top: calc(var(--nav-h) + 32px); }
+@media (min-width: 1001px) { .split-story { min-height: 1150px; } }
 .pl-map { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; }
-.pl-win { position: relative; height: 192px; overflow: hidden; margin-top: 8px;
+.pl-win { position: relative; height: 230px; overflow: hidden; margin-top: 8px;
   -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); }
 .pl-list { list-style: none; margin: 0; padding: 0; transition: transform .5s cubic-bezier(.3,.7,.2,1); }
 .pl-list li { padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; color: var(--muted); transition: color .3s; }
 .pl-list b { display: block; font-weight: 600; font-size: var(--text-body); color: var(--muted); transition: color .3s; }
-.pl-list span { display: block; font-size: var(--text-small); }
+.pl-list span { display: block; font-size: var(--text-small); line-height: 1.4; }
 .pl-list li.is-on b { color: var(--label); }
 .pl-list li.is-on span { color: var(--fg); }
 @media (max-width: 1000px) { .split-story { grid-template-columns: 1fr; gap: var(--space-32); } .places { position: static; } }

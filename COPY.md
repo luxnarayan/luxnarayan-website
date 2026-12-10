@@ -82,14 +82,17 @@ I organize my life and work around three values: curiosity, humility and empathy
 
 *[A map card (up to 400px) beside the story on desktop, below it on phones. A list of places and hats steps along as the reader scrolls the story, and the map jumps to each. No years, on purpose: it shows the places and the hats, not a chronology.]*
 
-- Bombay · Born here
-- Dubai · School
-- Madras · IIT
-- Calcutta · IIM
-- Dubai · Advertising
-- Chennai · Vembu, founding team
-- Chennai · Unmetric, co-founder
-- New Jersey · StreamAlive, co-founder
+- Bombay · Born here. Grew up in a suburb called Chembur.
+- Dubai · School years. This was not the Dubai you see today.
+- Madras · IIT Madras. Met some of my best friends, including my co-founders.
+- Calcutta · IIM Calcutta. Met my wife (also a co-founder).
+- Bombay · First job, working for Amitabh Bachchan. My first taste of entrepreneurship.
+- Dubai · Advertising, at Lintas and Initiative Media.
+- Chennai · My foray into tech entrepreneurship, at Vembu Technologies.
+- Chennai · Eyes and Feet, a SaaS platform that pivoted into Unmetric.
+- New Jersey · Moved here with Unmetric.
+- New Jersey · Took a break and wrote *Name, Place, Animal, Thing*.
+- New Jersey · Co-founded StreamAlive.
 
 ## 3. StreamAlive
 
