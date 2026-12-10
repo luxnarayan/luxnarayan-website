@@ -100,6 +100,7 @@
   <div class="wrap">
     <p class="label">01 · Story</p>
     <h2>My story</h2>
+    <div class="split-story">
     <div class="column">
       <p class="lead">My full name is Lakshmanan Narayan. Everyone calls me Lux.</p>
       <p>I was born in Bombay and went to middle and high school in Dubai. My first teacher in presenting was my grandfather, who started the first public-speaking school in Madras (now Chennai) in the early 1970s.</p>
@@ -108,29 +109,14 @@
       <p>In 2020 I wrote a book. To learn about publishing I took 6 paid courses across 56 livestreams. Every presenter either droned through slides, ignored the chat, or sent the audience to their phones. All the while, the chat was on fire.</p>
       <p>That frustration became StreamAlive, which I co-founded in 2021 with Tina and with Joe Varghese, my classmate at both IIT and IIM.</p>
     </div>
-    <figure class="journey" id="journey">
-      <div class="jy-win">
-        <div class="jy-head">
-          <p class="jy-q">Where am I joining from?</p>
-          <button class="jy-replay" type="button" hidden>Replay</button>
-        </div>
-        <div class="jy-map">
-          <svg class="jy-svg" role="img" aria-label="A map of Lux's journey: Bombay, Dubai, Madras, Calcutta, Dubai, Chennai, then New Jersey."></svg>
-          <div class="jy-bubble" aria-hidden="true"></div>
-        </div>
-      </div>
-      <ol class="jy-stops">
-        <li data-i="0"><span class="where">Bombay</span><span class="what">Born here</span></li>
-        <li data-i="1"><span class="where">Dubai</span><span class="what">School years</span></li>
-        <li data-i="2"><span class="where">Madras</span><span class="what">IIT Madras · 1989–93</span></li>
-        <li data-i="3"><span class="where">Calcutta</span><span class="what">IIM Calcutta · 1993–95</span></li>
-        <li data-i="4"><span class="where">Dubai</span><span class="what">Lintas, then Initiative Media · 1998–2005</span></li>
-        <li data-i="5"><span class="where">Chennai</span><span class="what">Vembu Technologies, founding team · 2005–10</span></li>
-        <li data-i="6"><span class="where">Chennai</span><span class="what">Eyes and Feet, then Unmetric · 2010–13</span></li>
-        <li data-i="7"><span class="where">New Jersey</span><span class="what">Unmetric USA · 2013–19</span></li>
-        <li data-i="8"><span class="where">New Jersey</span><span class="what">StreamAlive · 2021 to now</span></li>
-      </ol>
+    <figure class="places" id="places">
+      <canvas class="pl-map" aria-hidden="true"></canvas>
+      <figcaption class="pl-cap" aria-hidden="true"><b class="pl-where">Bombay</b><span class="pl-what">Born here</span></figcaption>
+      <ul class="sr-only" aria-label="Places I've lived and the hats I've worn">
+        <li>Bombay: born here</li><li>Dubai: school</li><li>Madras: IIT</li><li>Calcutta: IIM</li><li>Dubai: advertising</li><li>Chennai: Vembu, founding team</li><li>Chennai: Unmetric, co-founder</li><li>New Jersey: StreamAlive, co-founder</li>
+      </ul>
     </figure>
+    </div>
     <p class="statement">I organize my life and work around three values: curiosity, humility and empathy.</p>
     <p class="nudge">Curiosity usually wins. I write about where it leads in my newsletter. <a class="link" href="#newsletter">Sign up <span aria-hidden="true">→</span></a></p>
   </div>
@@ -344,6 +330,6 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
-<script defer src="assets/journey.js"></script>
+<script defer src="assets/places.js"></script>
 </body>
 </html>

@@ -78,25 +78,18 @@ That frustration became StreamAlive, which I co-founded in 2021 with Tina and wi
 
 I organize my life and work around three values: curiosity, humility and empathy.
 
-### Journey map ("Where am I joining from?")
+### Places widget
 
-*[Full width below the story text. A dark Magic Maps-style map: pins drop in order with arcs between them, a chat-style bubble labels the current stop, and the list below doubles as the legend. Birth year and school years are left off on purpose.]*
+*[A small map card (220px) beside the story on desktop, below it on phones. It pans from place to place on a loop with one short caption. No years, on purpose: it shows the places and the hats, not a chronology.]*
 
-**Heading:** Where am I joining from?
-
-1. Bombay · Born here
-2. Dubai · School years
-3. Madras · IIT Madras · 1989–93
-4. Calcutta · IIM Calcutta · 1993–95
-5. Dubai · Lintas, then Initiative Media · 1998–2005
-6. Chennai · Vembu Technologies, founding team · 2005–10
-7. Chennai · Eyes and Feet, then Unmetric · 2010–13
-8. New Jersey · Unmetric USA · 2013–19
-9. New Jersey · StreamAlive · 2021 to now
-
-**Link:** Curiosity usually wins. I write about where it leads in my newsletter. Sign up → https://npat.substack.com
-
----
+- Bombay · Born here
+- Dubai · School
+- Madras · IIT
+- Calcutta · IIM
+- Dubai · Advertising
+- Chennai · Vembu, founding team
+- Chennai · Unmetric, co-founder
+- New Jersey · StreamAlive, co-founder
 
 ## 3. StreamAlive
 
