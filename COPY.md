@@ -80,7 +80,7 @@ I organize my life and work around three values: curiosity, humility and empathy
 
 ### Places widget
 
-*[A map card (up to 400px) beside the story on desktop, below it on phones. It pans from place to place on a loop with one short caption. No years, on purpose: it shows the places and the hats, not a chronology.]*
+*[A map card (up to 400px) beside the story on desktop, below it on phones. A list of places and hats steps along as the reader scrolls the story, and the map jumps to each. No years, on purpose: it shows the places and the hats, not a chronology.]*
 
 - Bombay · Born here
 - Dubai · School
