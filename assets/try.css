@@ -74,3 +74,6 @@
 .smt-said{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--smt-ink)}
 .smt-compact .smt-beats,.smt-compact .smt-strip,.smt-compact .smt-strip-h,.smt-compact .smt-turn,.smt-compact .smt-why{display:none}
 .smt-compact .smt-coach-l li:nth-child(n+2){display:none}
+.smt-compact>.smt-k,.smt-compact .smt-role{display:none}
+.smt-compact .smt-curve{max-width:300px;margin-top:6px}
+.smt-compact .smt-shape{margin-top:10px}
