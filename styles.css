@@ -387,3 +387,11 @@ a.shot { display: block; }
 .sa-demo { border: 0; }
 .sa-demo iframe { display: block; width: 100%; height: 640px; border: 0; background: transparent; }
 .sa-demo figcaption { margin-top: var(--space-16); color: var(--muted); font-size: var(--text-small); }
+
+/* Dec 12: Name, Place, Animal, Thing game (demo/npat-game.html) and the StoryMining try-it (assets/try.js). */
+.npat-game { margin: var(--space-40) 0 0; border: 0; padding: 0; }
+.npat-game iframe { display: block; width: 100%; height: 560px; border: 0; background: transparent; }
+.npat-game figcaption { margin-top: var(--space-16); color: var(--muted); font-size: var(--text-small); }
+.split-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--space-40); align-items: start; }
+.sm-soon { font-weight: 600; }
+@media (max-width: 900px) { .split-try { grid-template-columns: minmax(0, 1fr); } }
