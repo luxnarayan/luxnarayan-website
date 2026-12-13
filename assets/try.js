@@ -176,7 +176,7 @@
   function mount(root){
     var endpoint = root.getAttribute('data-endpoint') || '';
     var cta = root.getAttribute('data-cta') || 'https://storymining.life/#app';
-    var ctaLabel = root.getAttribute('data-cta-label') || 'The app is coming soon. Get it first ›';
+    var ctaLabel = root.getAttribute('data-cta-label') || 'The free app is coming soon. Get it first ›';
     var S = { text: '', q: null, qi: Math.floor(Math.random() * QS.length), res: null, busy: false, note: '', example: null, coach: null };
     if (!endpoint){ S.example = EXAMPLES[0]; S.text = EXAMPLES[0].text; S.res = EXAMPLES[0].res; }
     function render(){
