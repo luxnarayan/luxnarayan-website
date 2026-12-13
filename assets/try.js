@@ -178,6 +178,7 @@
     var cta = root.getAttribute('data-cta') || 'https://storymining.life/#app';
     var ctaLabel = root.getAttribute('data-cta-label') || 'The app is coming soon. Get it first ›';
     var S = { text: '', q: null, qi: Math.floor(Math.random() * QS.length), res: null, busy: false, note: '', example: null, coach: null };
+    if (!endpoint){ S.example = EXAMPLES[0]; S.text = EXAMPLES[0].text; S.res = EXAMPLES[0].res; }
     function render(){
       root.textContent = '';
       if (S.res) return result();
@@ -242,9 +243,16 @@
       box.appendChild(ol);
     }
     function result(){
-      var r = S.res, card = el('div', 'smt-card smt-res');
-      if (S.example) card.appendChild(el('p', 'smt-exlab', 'Example'));
-      var told = el('details', 'smt-told'); told.appendChild(el('summary', '', 'What you said')); told.appendChild(el('p', '', S.text)); card.appendChild(told);
+      var r = S.res, card = el('div', 'smt-card smt-res' + (endpoint ? '' : ' smt-compact'));
+      if (!endpoint){
+        var tabs = el('div', 'smt-tabs'); tabs.appendChild(el('span', 'smt-exlab', 'Example'));
+        EXAMPLES.forEach(function(x){ var b = btn('smt-chip' + (x === S.example ? ' on' : ''), x.label, function(){ S.text = x.text; S.example = x; S.res = x.res; render(); }); tabs.appendChild(b); });
+        card.appendChild(tabs);
+        card.appendChild(el('p', 'smt-said', '“' + S.text + '”'));
+      } else {
+        if (S.example) card.appendChild(el('p', 'smt-exlab', 'Example'));
+        var told = el('details', 'smt-told'); told.appendChild(el('summary', '', 'What you said')); told.appendChild(el('p', '', S.text)); card.appendChild(told);
+      }
       var shape = r.v === 'story' ? (beatsShape(r.beats) || matchShape(r.shape)) : matchShape(r.shape);
       var verdict = el('div', 'smt-verdict' + (r.v === 'story' ? ' yes' : ''));
       if (r.v === 'story'){ var g = el('span', 'smt-gold'); g.innerHTML = GEM_SVG; g.appendChild(document.createTextNode(r.full ? 'This is already a story' : 'There’s a story here')); verdict.appendChild(g); }
@@ -256,19 +264,19 @@
       if (r.turn) card.appendChild(el('p', 'smt-turn', r.turn));
       if (r.land){ var ld = el('p', 'smt-turn'); ld.appendChild(el('b', '', 'To make it land: ')); ld.appendChild(document.createTextNode(r.land)); card.appendChild(ld); }
       if (r.coach && r.coach.length){
-        var cb = el('div', 'smt-coach'); cb.appendChild(el('p', 'smt-k', r.v === 'story' ? 'To make it stronger, answer these' : 'Answer one of these to open it up'));
+        var cb = el('div', 'smt-coach'); cb.appendChild(el('p', 'smt-k', !endpoint ? 'One question to make it stronger' : r.v === 'story' ? 'To make it stronger, answer these' : 'Answer one of these to open it up'));
         coachList(cb, r.coach); card.appendChild(cb);
       }
       var next = el('div', 'smt-next');
       if (endpoint && !S.example) next.appendChild(btn('smt-go', 'Add the details and ask again', function(){ S.coach = r.coach; S.res = null; render(); setTimeout(function(){ var t = root.querySelector('.smt-ta'); if (t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 30); }));
-      next.appendChild(btn('smt-link', 'Try another moment', function(){ S.res = null; S.text = ''; S.coach = null; S.example = null; S.q = null; render(); }));
+      if (endpoint) next.appendChild(btn('smt-link', 'Try another moment', function(){ S.res = null; S.text = ''; S.coach = null; S.example = null; S.q = null; render(); }));
       card.appendChild(next);
       var c = el('a', 'smt-cta'); c.href = cta;
       c.appendChild(el('b', '', 'Find the rest of your stories.')); c.appendChild(el('span', '', ctaLabel));
       card.appendChild(c);
       root.appendChild(card);
       var line = root.querySelector('.smt-curve .smt-line'); if (line){ line.style.strokeDasharray = '1'; line.style.strokeDashoffset = '1'; requestAnimationFrame(function(){ line.style.transition = 'stroke-dashoffset 1.2s ease'; line.style.strokeDashoffset = '0'; }); }
-      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (endpoint && root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     render();
   }
