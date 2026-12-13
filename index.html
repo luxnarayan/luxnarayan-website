@@ -17,8 +17,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=42">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="assets/try.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -196,11 +197,16 @@
         <p class="label label-quiet">The book</p>
         <h3>Name, Place, Animal, Thing</h3>
         <img class="npat-blocks" src="assets/npat-logo.svg" alt="" width="240" height="77" loading="lazy">
-        <p>Someone asks, "So, what do you do?" and you answer with a job title. <em>Name, Place, Animal, Thing</em> (2021) is a modern fable about giving a better answer than that. It is an Amazon bestseller.</p>
+        <p>Someone asks, "So, what do you do?" and you answer with a job title. <em>Name, Place, Animal, Thing</em> (2021) is a modern fable about giving a better answer than that.</p>
         <p><a class="link" href="https://geni.us/NPAT" target="_blank" rel="noopener">Get the book <span aria-hidden="true">→</span></a></p>
         <p><a class="link" href="https://npat.life" target="_blank" rel="noopener">Play the game at npat.life <span aria-hidden="true">→</span></a></p>
       </article>
     </div>
+    <figure class="npat-game">
+      <iframe src="demo/npat-game.html" title="Play a round of Name, Place, Animal, Thing" loading="lazy" scrolling="no"></iframe>
+      <figcaption>The childhood game the book is named after. Round 2 is the one grown-ups play.</figcaption>
+    </figure>
+    <script>addEventListener("message",function(e){if(e.data&&e.data.npatGameHeight){var f=document.querySelector(".npat-game iframe");if(f)f.style.height=Math.ceil(e.data.npatGameHeight)+"px";}});</script>
     <p class="nudge">The newsletter carries on from the book, with lessons from <em>Name, Place, Animal, Thing</em> and ways to mine your own stories. <a class="link" href="#newsletter">Sign up <span aria-hidden="true">→</span></a></p>
     <div class="grid grid-2 speak-row">
       <div class="cell">
@@ -220,48 +226,32 @@
 <section class="on-paper2" id="storymining">
   <div class="wrap">
     <p class="label">04 · StoryMining</p>
-    <h2>StoryMining: a storytelling workshop for founders and executives</h2>
-    <div class="split split-art">
-    <svg class="mine-grid" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
-      <g class="mg-lines">
-        <path d="M0 .5h420M0 60h420M0 120h420M0 180h420M0 240h420M0 299.5h420"/>
-        <path d="M.5 0v300M84 0v300M168 0v300M252 0v300M336 0v300M419.5 0v300"/>
-      </g>
-      <g class="mg-dots">
-        <circle cx="42" cy="30" r="5"/>
-        <circle cx="42" cy="90" r="5"/>
-        <circle cx="210" cy="90" r="9"/>
-        <circle cx="378" cy="90" r="9"/>
-        <circle cx="126" cy="150" r="5"/>
-        <circle cx="210" cy="210" r="5"/>
-        <circle cx="294" cy="210" r="5"/>
-        <circle cx="294" cy="270" r="5"/>
-        <circle cx="378" cy="270" r="5"/>
-      </g>
-      <g class="mg-ring"><circle cx="210" cy="90" r="19"/><circle cx="378" cy="90" r="19"/></g>
-    </svg>
-    <div class="column">
-      <p class="lead">Your best stories are already in your own life. StoryMining is the workshop where I teach founders and executives to dig them out and tell them well.</p>
-      <p>It is built on the Name, Place, Animal, Thing framework from my book, and it works in four steps:</p>
-    </div>
+    <h2>StoryMining: find the stories of your life</h2>
+    <div class="split split-try">
+      <div class="column">
+        <p class="lead">Your best stories are already in your own life. StoryMining is the app and the workshop where I help people dig them out and tell them well.</p>
+        <p>Try it now. Tell it one moment from your life, and see whether there's a story in it, the shape it takes, and three questions that make it better. It's built on the Name, Place, Animal, Thing framework from my book.</p>
+        <p class="sm-soon">The StoryMining app is coming soon. This is a taste.</p>
+      </div>
+      <div class="smt" data-smt data-endpoint="" data-cta="https://storymining.life/#app"></div>
     </div>
     <ol class="grid grid-4 steps">
-      <li class="cell"><span class="step-top"><span class="label">1</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="6" y="22" width="40" height="36"/><path d="M6 34h40M6 46h40M19.3 22v36M32.7 22v36"/><path class="cover" d="M46 5c-6.1 0-10.5 4.6-10.5 10.4C35.500 22.600 46 33 46 33s10.500-10.400 10.500-17.600C56.500 9.600 52.100 5 46 5Z"/><circle cx="46" cy="15.500" r="3.600"/></svg></span><strong>Map out the mine.</strong></li>
-      <li class="cell"><span class="step-top"><span class="label">2</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 56 40 22"/><path d="M22 12c13-3 27 4 33 18"/><path d="M36 17l8 8"/><path d="M40 58l5-10h10l5 10Z"/><path d="M45 48l3 10M55 48l-3 10"/></svg></span><strong>Mine.</strong></li>
-      <li class="cell"><span class="step-top"><span class="label">3</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M20 24h22l10 11-21 23L10 35Z"/><path d="M10 35h42M26 24l-4 11 9 23 9-23-4-11"/><path d="M54 5v12M48 11h12M9 8v8M5 12h8"/></svg></span><strong>Polish.</strong></li>
-      <li class="cell"><span class="step-top"><span class="label">4</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M25 22h14l6 7-13 14-13-14Z"/><path d="M19 29h26M29 22l-2 7 5 14 5-14-2-7"/><path d="M20 58h24M24 58V47h16v11"/><path d="M32 4v9M13 10l6 6M51 10l-6 6"/></svg></span><strong>Present.</strong></li>
+      <li class="cell"><span class="step-top"><span class="label">1</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="6" y="22" width="40" height="36"/><path d="M6 34h40M6 46h40M19.3 22v36M32.7 22v36"/><path class="cover" d="M46 5c-6.1 0-10.5 4.6-10.5 10.4C35.500 22.600 46 33 46 33s10.500-10.400 10.500-17.600C56.500 9.600 52.100 5 46 5Z"/><circle cx="46" cy="15.500" r="3.600"/></svg></span><strong>Map your chapters.</strong></li>
+      <li class="cell"><span class="step-top"><span class="label">2</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 56 40 22"/><path d="M22 12c13-3 27 4 33 18"/><path d="M36 17l8 8"/><path d="M40 58l5-10h10l5 10Z"/><path d="M45 48l3 10M55 48l-3 10"/></svg></span><strong>Dig up memories.</strong></li>
+      <li class="cell"><span class="step-top"><span class="label">3</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M20 24h22l10 11-21 23L10 35Z"/><path d="M10 35h42M26 24l-4 11 9 23 9-23-4-11"/><path d="M54 5v12M48 11h12M9 8v8M5 12h8"/></svg></span><strong>Is there a story here?</strong></li>
+      <li class="cell"><span class="step-top"><span class="label">4</span><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M25 22h14l6 7-13 14-13-14Z"/><path d="M19 29h26M29 22l-2 7 5 14 5-14-2-7"/><path d="M20 58h24M24 58V47h16v11"/><path d="M32 4v9M13 10l6 6M51 10l-6 6"/></svg></span><strong>Tell it.</strong></li>
     </ol>
     <div class="grid grid-2">
       <div class="cell">
         <h3>For your company.</h3>
-        <p>I run StoryMining as a private workshop for companies.</p>
+        <p>I run StoryMining as a private workshop for client-facing teams.</p>
       </div>
       <div class="cell">
         <h3>For you.</h3>
         <p>The public workshop runs live on Zoom. It is interactive and runs on StreamAlive, so you take part rather than watch.</p>
       </div>
     </div>
-    <p class="after-grid">Details and prices are at storymining.life.</p>
+    <p class="after-grid">The app, the workshops and the details are at storymining.life.</p>
     <div class="actions">
       <a class="link link-lg" href="https://storymining.life" target="_blank" rel="noopener">Go to storymining.life <span aria-hidden="true">→</span></a>
     </div>
@@ -328,5 +318,6 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
 <script defer src="assets/places.js"></script>
+<script defer src="assets/try.js"></script>
 </body>
 </html>

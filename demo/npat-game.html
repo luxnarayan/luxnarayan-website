@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name, Place, Animal, Thing: play a round</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Caveat:wght@600&display=swap">
+<style>
+/* Copied from npat.life's "Your turn" game (luxnarayan/npat-life). Keep the two in step. */
+@font-face{font-family:Provokateur;src:url(fonts/provokateur-webfont.woff2) format("woff2"),url(fonts/provokateur-webfont.woff) format("woff");font-display:swap}
+:root{color-scheme:light;--bg:#F3EEE4;--ink:#16130E;--dim:#5E5649;--paper:#FFFDF7;--rule:#D9D1C2;--n:#B36B00;--bn:#F5A623;--bn2:#C98410;--bp:#2E9B4E;--bp2:#1F7538;--ba:#7B5BD6;--ba2:#5A3FB0;--bt:#E63E34;--bt2:#B02A21}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font:17px/1.55 Syne,"Helvetica Neue",Arial,sans-serif}
+h2,h3{font-family:Provokateur,system-ui,sans-serif;font-weight:normal;line-height:1;letter-spacing:.01em;margin:0}
+.play{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.play h2{font-size:clamp(28px,3.4vw,40px)}
+.play .intro{color:var(--dim);margin:10px 0 22px;max-width:34em}
+.blk{display:inline-grid;place-items:center;border-radius:22%;font-family:Provokateur,system-ui,sans-serif;line-height:1;color:#fff;background:var(--bt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border-radius:999px;font:700 16px Syne,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.play-go{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--bp);color:#fff}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:20px}
+.pcircle{width:72px;height:72px;font-size:44px;transform:rotate(-5deg);box-shadow:0 6px 0 var(--bt2)}
+.pform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.pform input{font:600 22px Caveat,cursive;padding:10px 12px;border:2px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px;min-width:0}
+.pform input:focus{outline:3px solid var(--c);outline-offset:1px;border-color:var(--c)}
+.pform input.nope{text-decoration:line-through;text-decoration-color:#E63E34;text-decoration-thickness:2px;color:var(--dim)}
+.pform .full{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}
+.pform.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
+.presult{margin-top:22px;padding:20px 22px;border-radius:14px;background:var(--bg);border:2px dashed var(--rule)}
+.presult h3{font-size:clamp(24px,3vw,32px);margin:0 0 8px}
+.presult p{margin:0 0 14px;max-width:36em}
+.pwhy{font-family:Caveat,cursive;font-size:24px;color:#E63E34;margin:6px 0 10px}
+@media(max-width:640px){.pform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pform.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="play" id="play" aria-labelledby="play-h">
+  <div class="wrap">
+    <h2 id="play-h">Play Name, Place, Animal, Thing</h2>
+    <p class="intro" id="pIntro">Round 1 is the game you know. Call a letter, then fill in a name, a place, an animal and a thing. Make them up. That's the fun.</p>
+    <div class="pbar" id="pBar">
+      <div class="pcircle blk" id="pLetter" aria-live="polite">?</div>
+      <button class="btn ghost" type="button" id="pCall">Call a letter</button>
+    </div>
+    <form class="pform" id="pForm" autocomplete="off">
+      <label style="--c:var(--bn)">Name<input id="pN" maxlength="40"></label>
+      <label style="--c:var(--bp)">Place<input id="pP" maxlength="40"></label>
+      <label style="--c:var(--ba)">Animal<input id="pA" maxlength="40"></label>
+      <label style="--c:var(--bt)">Thing<input id="pT" maxlength="40"></label>
+      <div class="full"><button class="btn play-go" type="submit">Score it</button></div>
+    </form>
+    <div class="presult" id="pScoreBox" hidden aria-live="polite">
+      <h3 id="pScore"></h3>
+      <p class="pwhy" id="pWhy" hidden></p>
+      <p>Now round 2, the one grown-ups play. Any letter. True answers only.</p>
+      <form class="pform two" id="pForm2" autocomplete="off">
+        <label style="--c:var(--bn)">A name you've answered to<input id="qN" maxlength="40" placeholder="Parent, Boss, Friend…"></label>
+        <label style="--c:var(--bp)">A place you lived in when you answered to that name<input id="qP" maxlength="40" placeholder="New York, Mumbai, Dubai…"></label>
+        <div class="full"><button class="btn play-go" type="submit">Play it for real</button></div>
+      </form>
+    </div>
+    <div class="presult" id="pResult" hidden aria-live="polite">
+      <h3 id="pAskH"></h3>
+      <p id="pAsk"></p>
+      <a class="btn main" href="https://storymining.life" target="_top">Find the rest with StoryMining &rarr;</a>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const L='ABCDEFGHIJKLMNOPRSTW', $=id=>document.getElementById(id);
+  const tile=$('pLetter'), box=$('pScoreBox'), res=$('pResult');
+  const cols=[['var(--bn)','var(--bn2)','#3A2400'],['var(--bp)','var(--bp2)','#fff'],['var(--ba)','var(--ba2)','#fff'],['var(--bt)','var(--bt2)','#fff']];
+  let letter='';
+  const paint=i=>{const c=cols[i%4];tile.style.background=c[0];tile.style.boxShadow='0 6px 0 '+c[1];tile.style.color=c[2];};
+  const call=()=>{let n=0;box.hidden=true;res.hidden=true;['pN','pP','pA','pT'].forEach(i=>$(i).classList.remove('nope'));const t=setInterval(()=>{const i=Math.floor(Math.random()*L.length);tile.textContent=L[i];paint(n);if(++n>12){clearInterval(t);letter=tile.textContent;$('pN').focus();}},60);};
+  $('pCall').addEventListener('click',call);
+  ['pN','pP','pA','pT'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('nope')));
+  $('pForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!letter){call();return;}
+    const ids=['pN','pP','pA','pT'], v=ids.map(i=>$(i).value.trim());
+    if(!v.some(Boolean)){$('pN').focus();return;}
+    const first=w=>(w.match(/[A-Za-z]/)||[''])[0].toUpperCase();
+    const bad=[];let pts=0;
+    ids.forEach((id,k)=>{const ok=v[k]&&first(v[k])===letter;$(id).classList.toggle('nope',!!v[k]&&!ok);if(ok)pts+=10;else if(v[k])bad.push(v[k]);});
+    const q=bad.map(b=>'"'+b+'"'), list=q.length>1?q.slice(0,-1).join(', ')+' and '+q[q.length-1]:q[0];
+    $('pScore').textContent=pts+' points for '+letter+'.'+(pts===40?' Clean sweep.':'');
+    $('pWhy').hidden=!bad.length; if(bad.length)$('pWhy').textContent=list+(bad.length>1?" don't":" doesn't")+' start with '+letter+'. Nice try.';
+    box.hidden=false;res.hidden=true;$('qN').focus();
+  });
+  $('pForm2').addEventListener('submit',e=>{
+    e.preventDefault();
+    const nm=$('qN').value.trim(), pl=$('qP').value.trim();
+    if(!pl&&!nm){$('qP').focus();return;}
+    $('pAskH').textContent='That round is worth 1,000 points.';
+    const q=(nm&&pl)?'You answered to "'+nm+'" in '+pl+'. What happened there that you still tell people about?':pl?'What happened in '+pl+' that you still tell people about?':'When did you first answer to "'+nm+'", and what happened that day?';
+    $('pAsk').textContent=q+' That memory is a story only you can tell. StoryMining helps you dig up the rest.';
+    res.hidden=false;
+  });
+}
+</script>
+<script>(function(){function s(){var el=document.querySelector(".play");parent.postMessage({npatGameHeight:el?Math.ceil(el.getBoundingClientRect().bottom+window.scrollY+4):document.body.scrollHeight},"*")}addEventListener("load",s);new ResizeObserver(s).observe(document.body)})();</script>
+</body></html>
