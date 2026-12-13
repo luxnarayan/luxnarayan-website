@@ -60,7 +60,7 @@
   ];
   // Examples for demo mode. Made up for illustration, labelled as examples on screen.
   var EXAMPLES = [
-    { label: 'First day at boarding school',
+    { label: 'Boarding school',
       text: 'First day at boarding school, aged 11. My dad dropped me at the gate and drove off before I could say bye. I cried in the bathroom that night. By the end of term I was the one showing the new kids around.',
       res: { v: 'story', full: false, why: 'You have a clear low point and a real change by the end.',
         beats: [{ at: 'Dropped at the gate', feel: -1 }, { at: 'Dad drives off', feel: -2 }, { at: 'Crying in the bathroom', feel: -3 }, { at: 'Showing new kids around', feel: 2 }],
@@ -70,7 +70,7 @@
           { block: 'name', q: 'When did you first feel like one of the old kids, and not the new one?', adds: 'shows the moment you changed' },
           { block: 'place', q: 'What did the bathroom look and sound like that night?', adds: 'puts the listener in the room' }
         ] } },
-    { label: 'The burnt biryani',
+    { label: 'Burnt biryani',
       text: 'My in-laws were coming over for the first time and I spent all morning on a biryani. I took a call, forgot the stove, and the whole house smelt of burning. We quietly ordered from the restaurant down the road and served it in our own dishes. My mother-in-law loved it and asked me for the recipe.',
       res: { v: 'story', full: true, why: 'You have a setting, a disaster, a cover-up and a twist at the end.',
         beats: [{ at: 'All morning on a biryani', feel: 1 }, { at: 'The house smells of burning', feel: -2 }, { at: 'Ordering in secret', feel: -1 }, { at: 'She asks for the recipe', feel: 2 }],
@@ -81,7 +81,7 @@
           { block: 'thing', q: 'What did you say when she asked? Your exact words.', adds: 'real words make it land' },
           { block: 'place', q: 'Where did you hide the restaurant boxes?', adds: 'a detail people will remember' }
         ] } },
-    { label: 'A move at nine',
+    { label: 'Moving at nine',
       text: 'We moved to a new city when I was nine.',
       res: { v: 'more', full: false, shape: 'Man in a Hole', q: 'What was the first thing that felt different about the new city?',
         coach: [

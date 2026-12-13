@@ -77,3 +77,8 @@
 .smt-compact>.smt-k,.smt-compact .smt-role{display:none}
 .smt-compact .smt-curve{max-width:300px;margin-top:6px}
 .smt-compact .smt-shape{margin-top:10px}
+.smt-compact .smt-tabs .smt-exlab,.smt-compact .smt-same,.smt-compact .smt-cta,.smt-compact .smt-next,.smt-compact .smt-shape svg,.smt-compact .smt-shape small,.smt-compact .smt-coach .smt-k,.smt-compact .smt-q-cue,.smt-compact .smt-coach-a{display:none}
+.smt-compact .smt-shape{border:0;background:none;padding:0;margin:4px 0 0;justify-content:center;text-align:center}
+.smt-compact .smt-shape b{font-size:19px}.smt-compact .smt-shape span{font-size:13px}
+.smt-compact .smt-verdict{padding:10px 14px}
+.smt-compact .smt-coach{margin-top:14px;padding-top:12px;border-top:1px solid var(--smt-line)}
