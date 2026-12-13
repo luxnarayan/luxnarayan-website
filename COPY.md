@@ -209,7 +209,7 @@ Wannabee comedian
 
 ### Copy
 
-I have performed stand-up at the Comedy Cellar. "Wannabee" stays in my bio until further notice.
+I've done a handful of open mics, one of them at the Comedy Cellar. "Wannabee" stays in my bio until further notice.
 
 Here is my debut there.
 
