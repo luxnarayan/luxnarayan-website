@@ -60,6 +60,14 @@
   ];
   // Examples for demo mode. Made up for illustration, labelled as examples on screen.
   var EXAMPLES = [
+    { label: 'Moving at nine',
+      text: 'We moved to a new city when I was nine.',
+      res: { v: 'more', full: false, shape: 'Man in a Hole', q: 'What was the first thing that felt different about the new city?',
+        coach: [
+          { block: 'place', q: 'What did you see on your first walk in the new city?', adds: 'gives it a place to start' },
+          { block: 'name', q: 'Were you the new kid at school? What happened on the first day?', adds: 'gives it a moment' },
+          { block: 'animal', q: 'What did you miss most in those first weeks?', adds: 'shows what was at stake' }
+        ] } },
     { label: 'Boarding school',
       text: 'First day at boarding school, aged 11. My dad dropped me at the gate and drove off before I could say bye. I cried in the bathroom that night. By the end of term I was the one showing the new kids around.',
       res: { v: 'story', full: false, why: 'You have a clear low point and a real change by the end.',
@@ -80,14 +88,6 @@
           { block: 'animal', q: 'When she asked for the recipe, what did your face do?', adds: 'your reaction is the laugh' },
           { block: 'thing', q: 'What did you say when she asked? Your exact words.', adds: 'real words make it land' },
           { block: 'place', q: 'Where did you hide the restaurant boxes?', adds: 'a detail people will remember' }
-        ] } },
-    { label: 'Moving at nine',
-      text: 'We moved to a new city when I was nine.',
-      res: { v: 'more', full: false, shape: 'Man in a Hole', q: 'What was the first thing that felt different about the new city?',
-        coach: [
-          { block: 'place', q: 'What did you see on your first walk in the new city?', adds: 'gives it a place to start' },
-          { block: 'name', q: 'Were you the new kid at school? What happened on the first day?', adds: 'gives it a moment' },
-          { block: 'animal', q: 'What did you miss most in those first weeks?', adds: 'shows what was at stake' }
         ] } }
   ];
 
@@ -243,7 +243,7 @@
       box.appendChild(ol);
     }
     function result(){
-      var r = S.res, card = el('div', 'smt-card smt-res' + (endpoint ? '' : ' smt-compact'));
+      var r = S.res, card = el('div', 'smt-card smt-res' + (endpoint ? '' : ' smt-compact') + (r.v === 'story' ? '' : ' smt-notyet'));
       if (!endpoint){
         var tabs = el('div', 'smt-tabs'); tabs.appendChild(el('span', 'smt-exlab', 'Example'));
         EXAMPLES.forEach(function(x){ var b = btn('smt-chip' + (x === S.example ? ' on' : ''), x.label, function(){ S.text = x.text; S.example = x; S.res = x.res; render(); }); tabs.appendChild(b); });
@@ -264,7 +264,7 @@
       if (r.turn) card.appendChild(el('p', 'smt-turn', r.turn));
       if (r.land){ var ld = el('p', 'smt-turn'); ld.appendChild(el('b', '', 'To make it land: ')); ld.appendChild(document.createTextNode(r.land)); card.appendChild(ld); }
       if (r.coach && r.coach.length){
-        var cb = el('div', 'smt-coach'); cb.appendChild(el('p', 'smt-k', !endpoint ? 'One question to make it stronger' : r.v === 'story' ? 'To make it stronger, answer these' : 'Answer one of these to open it up'));
+        var cb = el('div', 'smt-coach'); cb.appendChild(el('p', 'smt-k', !endpoint ? (r.v === 'story' ? 'One question to make it stronger' : 'Answer one of these to open it up') : r.v === 'story' ? 'To make it stronger, answer these' : 'Answer one of these to open it up'));
         coachList(cb, r.coach); card.appendChild(cb);
       }
       var next = el('div', 'smt-next');
