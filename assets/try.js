@@ -260,7 +260,7 @@
       if (r.why) verdict.appendChild(el('p', 'smt-why', r.why));
       card.appendChild(verdict);
       if (r.v === 'story' && r.beats && r.beats.length >= 3){ card.appendChild(el('p', 'smt-k', 'Your story’s shape')); curve(card, r.beats); }
-      if (shape) shapeCard(card, shape, r.v !== 'story');
+      if (shape && (endpoint || r.v === 'story')) shapeCard(card, shape, r.v !== 'story');
       if (r.turn) card.appendChild(el('p', 'smt-turn', r.turn));
       if (r.land){ var ld = el('p', 'smt-turn'); ld.appendChild(el('b', '', 'To make it land: ')); ld.appendChild(document.createTextNode(r.land)); card.appendChild(ld); }
       if (r.coach && r.coach.length){
