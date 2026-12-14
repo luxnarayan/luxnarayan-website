@@ -56,7 +56,7 @@
     auto = setInterval(function () { if (visible) go((i + 1) % C.length); }, i === C.length - 1 ? 3000 : 1900);
   }
   rows.forEach(function (r, k) { r.addEventListener("click", function () { go(k); }); });
-  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then(function (r) { return r.json(); }).then(function (w) {
+  fetch("assets/land-110m.json").then(function (r) { return r.json(); }).then(function (w) {
     land = topojson.feature(w, w.objects.land);
     size(); go(0); onScroll(); loop();
     addEventListener("scroll", onScroll, { passive: true });
