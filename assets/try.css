@@ -82,3 +82,7 @@
 .smt-compact .smt-shape b{font-size:19px}.smt-compact .smt-shape span{font-size:13px}
 .smt-compact .smt-verdict{padding:10px 14px}
 .smt-compact .smt-coach{margin-top:14px;padding-top:12px;border-top:1px solid var(--smt-line)}
+
+/* 'Not yet' sample: show all three questions and their label */
+.smt-compact.smt-notyet .smt-coach-l li{display:flex}
+.smt-compact.smt-notyet .smt-coach .smt-k{display:block;margin:4px 0 10px}
