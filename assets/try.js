@@ -274,11 +274,20 @@
       var c = el('a', 'smt-cta'); c.href = cta;
       c.appendChild(el('b', '', 'Find the rest of your stories.')); c.appendChild(el('span', '', ctaLabel));
       card.appendChild(c);
+      if (!endpoint && S.minH) card.style.minHeight = S.minH + 'px';
       root.appendChild(card);
       var line = root.querySelector('.smt-curve .smt-line'); if (line){ line.style.strokeDasharray = '1'; line.style.strokeDashoffset = '1'; requestAnimationFrame(function(){ line.style.transition = 'stroke-dashoffset 1.2s ease'; line.style.strokeDashoffset = '0'; }); }
       if (endpoint && root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     render();
+    // Sample mode: hold the card at the tallest example's height so the page doesn't jump between tabs
+    function fit(){
+      if (endpoint) return;
+      var keep = S.example, h = 0; S.minH = 0;
+      EXAMPLES.forEach(function(x){ S.example = x; S.text = x.text; S.res = x.res; render(); var c = root.querySelector('.smt-card'); if (c) h = Math.max(h, c.offsetHeight); });
+      S.minH = h; S.example = keep; S.text = keep.text; S.res = keep.res; render();
+    }
+    if (!endpoint){ fit(); var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fit, 150); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
   }
   function init(){ document.querySelectorAll('[data-smt]').forEach(mount); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
