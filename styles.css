@@ -86,7 +86,7 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .skip { position: absolute; left: -999px; top: 0; z-index: 30; background: var(--ink); color: var(--paper); padding: var(--space-8) var(--space-16); }
 .skip:focus { left: 0; }
 
-em { font-family: var(--font-serif); font-style: italic; font-size: 1.06em; }
+em { font-style: normal; } /* no italics or serif accents (Lux, Dec 13) */
 
 /* ---------- Nav ---------- */
 .nav {
