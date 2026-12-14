@@ -162,7 +162,7 @@ Sign up → https://npat.substack.com
 
 ### Speaking (H3): Invite me to speak
 
-I take speaking invitations. Message me on LinkedIn and tell me about your event. My talks live at the intersection of interactivity, humor, and actionable insights.
+I take speaking invitations. Message me on LinkedIn and tell me about your event. My talks are interactive and funny, and people leave with something they can use on Monday.
 
 **Link:** Message me on LinkedIn → https://www.linkedin.com/in/luxnarayan/
 
