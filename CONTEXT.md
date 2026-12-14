@@ -81,7 +81,7 @@ Facts for building the site. Everything here is confirmed by Lux or taken from h
 - Clip of his stand-up debut at the Comedy Cellar: https://www.youtube.com/watch?v=nMrwt_ZaDq4
   - His own label for it is "Mildly NSFW". Keep that warning next to the clip.
 - Why comedy matters to his work: comedians make a room react, and in his words "evoking a visceral reaction is the most powerful form of communication." That is the same thing he asks presenters to do.
-- He is running an experiment in room-work comedy. The site should say so and say "stay tuned". No dates, venues or show names.
+- His comedy show is called Roomwork (Dec 2026): crowd work with the whole crowd; part stand-up, improv, music and a little magic, built from the audience's names, places, animals and things. No dates or venues until he gives them.
 
 ## Newsletter
 

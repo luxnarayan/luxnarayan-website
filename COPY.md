@@ -218,9 +218,11 @@ Here is my debut there.
 
 Why does a software founder do this? Comedians make a room react, and evoking a visceral reaction is the most powerful form of communication. It is the same thing I ask presenters to do.
 
-I'm now running an experiment in room-work comedy. Stay tuned.
+Now I'm building Roomwork: crowd work with the whole crowd. Part stand-up, part improv, part music, a little magic. You supply the names, places, animals and things. I supply the questionable interpretations.
 
-**Link:** News on the experiment will go out in my newsletter. Sign up → https://npat.substack.com
+No two shows are alike, mostly because no two rooms are alike.
+
+**Link:** First Roomwork dates go out in my newsletter. Sign up → https://npat.substack.com
 
 ---
 
@@ -236,7 +238,7 @@ This is my personal newsletter, on Substack. Subscribers get:
 
 - Lessons from *Name, Place, Animal, Thing*, the book
 - Ways to mine your own life for stories
-- News on what I'm working on, from StoryMining workshops to the comedy experiment
+- News on what I'm working on, from StoryMining workshops to Roomwork
 
 **Button:** Sign up on Substack → https://npat.substack.com
 
