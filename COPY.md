@@ -52,7 +52,7 @@ I write about that, and about living and mining stories, in my newsletter.
 
 - **2 million+ views** of my TED talk
 - **#1 featured Zoom AI app**, and Zoom's App of the Month for February 2025
-- **Amazon bestseller:** *Name, Place, Animal, Thing*
+- **Author** of *Name, Place, Animal, Thing* (2021)
 
 ---
 
