@@ -306,6 +306,14 @@
 </section>
 
 </main>
+<script>
+addEventListener('message', function(e){
+  if (e.data && e.data.npat === 'go-storymining') {
+    var t = document.getElementById('storymining');
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+</script>
 <a class="to-top" href="#sections" aria-label="Back to the sections">↑</a>
 <script>
 (function(){var b=document.querySelector('.to-top'),j=document.querySelector('.jump');if(!b||!j)return;
