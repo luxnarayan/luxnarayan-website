@@ -60,7 +60,7 @@ h2,h3{font-family:Provokateur,system-ui,sans-serif;font-weight:normal;line-heigh
     <div class="presult" id="pResult" hidden aria-live="polite">
       <h3 id="pAskH"></h3>
       <p id="pAsk"></p>
-      <a class="btn main" href="https://storymining.life" target="_top">Find the rest with StoryMining &rarr;</a>
+      <a class="btn main" href="https://storymining.life" target="_top" data-to-sm>Find the rest with StoryMining &rarr;</a>
     </div>
   </div>
 </section>
@@ -99,4 +99,13 @@ h2,h3{font-family:Provokateur,system-ui,sans-serif;font-weight:normal;line-heigh
 }
 </script>
 <script>(function(){function s(){var el=document.querySelector(".play");parent.postMessage({npatGameHeight:el?Math.ceil(el.getBoundingClientRect().bottom+window.scrollY+4):document.body.scrollHeight},"*")}addEventListener("load",s);new ResizeObserver(s).observe(document.body)})();</script>
+<script>
+/* On luxnarayan.com the StoryMining section is on the same page: ask the parent to scroll there instead of leaving. */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('[data-to-sm]');
+  if (!a || window.parent === window) return;
+  e.preventDefault();
+  window.parent.postMessage({ npat: 'go-storymining' }, '*');
+});
+</script>
 </body></html>
