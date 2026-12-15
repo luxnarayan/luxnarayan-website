@@ -2,7 +2,7 @@
 
 > Big type on warm paper. One blue circle, one yellow room, one pink button.
 
-The single design reference for the site. Nothing is built from it yet.
+The single design reference for the site. Updated 2026-12-15 to match what is live (decisions 44 to 52).
 
 **Two rules decide every conflict:**
 
@@ -156,7 +156,7 @@ The mark is the angular "LN" supplied on 2026-11-16, in two versions: black on w
   - `woodmark-lux-black.png`: white mark on a solid black square.
 - **Background problem:** both files carry a solid square behind the mark. The page canvas is Paper `#fbf8f3` and Ink `#0f0f12`, not pure white and pure black, so the PNGs would show as a visible box if placed as they are.
 - **Site version:** one SVG, `assets/ln-mark.svg`, traced from the PNGs with no background, coloured by the surface it sits on (Ink or Paper). The mark is four straight-edged shapes, so the trace can be exact; it is shown beside the original for approval before it is used. The two PNGs stay untouched as the masters.
-- **Browser-tab icon:** the white-on-black PNG, which already works as a square icon.
+- **Browser-tab icon:** `favicon.svg`, the Paper LN mark on a tilted Ink tile with a Pink tile peeking out beneath. `woodmark-lux-black.png` is the PNG fallback; `apple-touch-icon.png` for home screens.
 
 ### Distributed top nav
 One slim row across the full width, items pushed apart with space-between: monogram and "Lux Narayan" (Inter 700) at the left, the five section links in the middle (Inter 500, 15px), the newsletter pill at the right. Paper background, a Rule hairline beneath. It stays fixed to the top while scrolling. On phones the section links drop out; the name and the pill remain.
@@ -185,9 +185,18 @@ The only filled button in the system. Pink Strong fill, white Inter 600 label, p
 ### Hero circle
 One flat Blue circle, about 60% of the viewport height, placed right of centre in the opening section and running off the right edge. The headline may overlap its left side; body copy does not. It appears once on the page. On phones it shrinks and sits behind the top-right corner.
 
+### Jump tiles
+Under the opening, in place of the old proof strip. A small Pink Ink label, "Jump to a section", then five hairline cells: a label-style number with a ↓, the section name (Inter 600) and one short hook in muted text. 01 My story · 02 StreamAlive · 03 TED talk & book · 04 StoryMining · 05 Comedy. One row on laptops, two per row on phones (phones have no section links in the nav). Hover tints the cell with 5% pink. The newsletter is not numbered; its label is just "Newsletter".
+
+### Back-to-sections button
+A small round ↑ fixed at the bottom right. It appears once the jump tiles have scrolled out of view and glides back to them.
+
+### Eased scrolling
+Every in-page link (nav, jump tiles, ↑) glides with ease-in-out cubic, 550 to 1100ms depending on distance, then corrects its landing for images that loaded mid-glide. Off when the visitor prefers reduced motion. Same script on npat.life and storymining.life.
+
 ### Hairline grid
 Replaces cards. Cells sit side by side, separated by 1px hairlines, with no fill, radius or shadow; a hairline runs above the row. Used for:
-- the proof strip under the opening (3 cells),
+- the jump tiles under the opening (5 cells),
 - StreamAlive proof (3 cells),
 - the talk and the book (2 cells),
 - the StoryMining steps (4 cells, each with a label-style number above a subheading).
@@ -200,6 +209,13 @@ The comedy clip. A full-width row on the yellow section with hairlines above and
 ### Story places widget
 Replaces the timeline and the larger journey map (Dec 10, 2026; Lux found the big map too self-important). Beside the story, up to 400px wide, scrolling away with the page (no pinning): a dark map (16:10, #0e1626 sea, #2a3b55 land, 8px radius) with a fixed pink pin and faint dots for every place, and under it a 3-row window onto a hairline list of places and hats (no years), faded at top and bottom. On desktop the reader's scroll steps the list one row at a time while the widget crosses the screen (about 80px per stop) and the map jumps to match, holding still for the three New Jersey rows; the active row's place takes the label colour. On phones the widget sits below the text and steps on a timer. Rows are clickable. Code: assets/places.js.
 
+### Embeds
+Three framed pieces, each sized by a postMessage from inside the frame so it never scrolls on its own:
+- **StreamAlive:** the live Magic Maps demo (`demo/magic-maps.html`; keep `.nojekyll` so GitHub Pages serves `demo/_astro`).
+- **Talks & book:** a playable round of Name, Place, Animal, Thing (`demo/npat-game.html`). Its "Find the rest with StoryMining" button posts `go-storymining` and the page glides to its own StoryMining section.
+- **Newsletter:** the official Substack form, cropped to the email field and button (394 × 116 window).
+The StoryMining try-it (`assets/try.js`, `try.css`, kept identical to storymining.life) runs inline, not in a frame.
+
 ### Footer
 On Ink. Monogram, one line of small text, three ghost links. A Rule Dark hairline above.
 
@@ -208,7 +224,7 @@ Added 2026-11-16 because the type-only page read as too text-heavy (decision 28)
 
 | Where | Image | File | Treatment |
 |---|---|---|---|
-| StreamAlive | A frame of the live demo on streamalive.com: chat answers becoming a word cloud | `assets/streamalive-demo.jpg` | Beside the body copy on desktop, above it on phones. 1px Rule Dark hairline. |
+| StreamAlive | The live Magic Maps demo (see Embeds); `assets/streamalive-demo.jpg` is no longer shown | `demo/magic-maps.html` | Full width above the lead lines. |
 | Opening | Lux's portrait | `assets/lux-portrait.jpg` | A circle overlapping the lower left of the blue hero circle. On phones the pair shrinks to 132px and sits above the headline. |
 | The talk | Lux on the TED stage, with the red "ED" of the TED letters in frame | `assets/ted-talk.jpg` | Fills the top of its grid cell at 3:2. Links to the talk. |
 | The book | The cover of *Name, Place, Animal, Thing* | `assets/book-cover.jpg` | Centred on a Paper 2 panel the same size as the TED still. Links to the book. |
@@ -236,6 +252,7 @@ Rules for every image: square corners, no shadow, no overlay, no caption that is
 ## 6. Do and don't
 
 **Do**
+- Keep italics off. `em` renders upright site-wide; no mixed-style accent words.
 - Let headlines be very large and everything else small. Keep the 26px to 58px gap empty.
 - Pin content to the left margin and leave the right side open.
 - Change surface to change section. Use a hairline when two neighbouring sections share a surface.
@@ -244,6 +261,7 @@ Rules for every image: square corners, no shadow, no overlay, no caption that is
 **Don't**
 - Add stock photos, decorative icons, logos of other companies, or any image beyond those listed under Imagery.
 - Use shadows, gradients, rounded cards or boxed panels.
+- Load anything from a CDN at runtime. Bundle it in `assets/` (the world map is `assets/land-110m.json`).
 - Fill any button other than the newsletter button.
 - Centre paragraphs, or set them wider than 680px.
 - Put white text on Pink or Blue.
@@ -358,6 +376,15 @@ Every design choice is recorded here, newest last. Add a row whenever a choice i
 | 41 | 2026-11-16 | The book image is Lux's Kindle-and-hardcover mockup, blended onto the Paper 2 panel. Replaces the flat cover. | Lux supplied it. Its white background is multiplied into the panel so no white box shows. | Lux |
 | 42 | 2026-11-16 | The story gets a timeline of eight places and dates on its right-hand side. Amends the "short narrative only" choice for the story. | The story was the only long section with nothing beside it. A decorative illustration was rejected as filler; the timeline carries real facts from CONTEXT.md and lets a skimmer get the arc. Lux approved it. | Lux |
 | 43 | 2026-11-17 | Podcast appearances sit beside "Invite me to speak" as a two-cell hairline grid, linking to Lux's Spotify playlist. No Spotify embed. | Brings over the last item from the Linktree. A link keeps the no-embeds rule and the page's look; the share-tracking part of the URL is dropped. | Lux |
+| 44 | 2026-12-13 | The proof strip is replaced by five jump tiles under the opening, with a "Jump to a section" label and a ↓ on each. Supersedes the 3-cell proof strip. | Lux wanted visitors to see the page has sections they can jump to. | Lux |
+| 45 | 2026-12-13 | A floating ↑ button returns to the jump tiles once they are out of view. | Lux asked for a way back up on a long page. | Lux |
+| 46 | 2026-12-13 | The newsletter keeps its label but loses its number. | It is the action that runs through every section, not a sixth chapter. | Lux |
+| 47 | 2026-12-13 | Italics are off site-wide (`em { font-style: normal; }`). Amends the Newsreader italic role in section 3. | Lux: no italics, no mixed-style accent words. | Lux |
+| 48 | 2026-12-14 | In-page links glide with eased scrolling, respecting reduced motion. Amends decision 19 (no motion beyond an underline). | Lux asked for an accelerate-then-decelerate scroll on all three sites. | Lux |
+| 49 | 2026-12-10 to 14 | Three embeds are allowed: the Magic Maps demo, the NPAT game and the cropped Substack form. Supersedes decision 23. | Each lets a visitor try the thing instead of reading about it; the newsletter form saves a click to Substack. | Lux |
+| 50 | 2026-12-13 | The places map bundles its world outline in `assets/land-110m.json`. | The CDN fetch was blocked in the claude.ai preview and is an outside request. | Build |
+| 51 | 2026-12-13 | The StoryMining section carries the sample try-it from storymining.life, in sample mode until the app is hosted. | Shows the product working on the page. | Lux |
+| 52 | by 2026-12-14 | The tab icon is `favicon.svg`: the LN mark on a tilted Ink tile over a Pink tile, with the PNG as fallback. Amends decision 21. | Records the icon the live site already uses. | Live site |
 
 ### Open questions
 
