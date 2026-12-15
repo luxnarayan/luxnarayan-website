@@ -310,7 +310,7 @@
 addEventListener('message', function(e){
   if (e.data && e.data.npat === 'go-storymining') {
     var t = document.getElementById('storymining');
-    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (t) (window.glideTo ? glideTo(t, '#storymining') : t.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 });
 </script>
@@ -338,5 +338,32 @@ addEventListener('scroll',f,{passive:true});f();})();
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
 <script defer src="assets/places.js"></script>
 <script defer src="assets/try.js"></script>
+<script>
+/* In-page links glide: speed up, then slow down into place. Off for people who ask for reduced motion. */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function glide(el, hash){
+    var mt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    var to = Math.max(0, el.getBoundingClientRect().top + scrollY - mt), from = scrollY, d = to - from;
+    if (reduce || Math.abs(d) < 4){ scrollTo(0, to); if (hash) history.pushState(null, '', hash); return; }
+    var dur = Math.min(1100, Math.max(550, Math.abs(d) * 0.35)), t0 = null;
+    var html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
+    function step(ts){ if (t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / dur);
+      scrollTo(0, from + d * ease(p));
+      if (p < 1) requestAnimationFrame(step); else { var fix = el.getBoundingClientRect().top - mt; if (Math.abs(fix) > 2) scrollTo(0, scrollY + fix); html.style.scrollBehavior = prev; if (hash) history.pushState(null, '', hash); } }
+    requestAnimationFrame(step);
+  }
+  window.glideTo = glide;
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || a.host !== location.host || a.pathname !== location.pathname || !a.hash) return;
+    var el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault(); glide(el, a.hash);
+  });
+})();
+</script>
 </body>
 </html>
