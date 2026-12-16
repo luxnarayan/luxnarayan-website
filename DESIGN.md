@@ -385,6 +385,7 @@ Every design choice is recorded here, newest last. Add a row whenever a choice i
 | 50 | 2026-12-13 | The places map bundles its world outline in `assets/land-110m.json`. | The CDN fetch was blocked in the claude.ai preview and is an outside request. | Build |
 | 51 | 2026-12-13 | The StoryMining section carries the sample try-it from storymining.life, in sample mode until the app is hosted. | Shows the product working on the page. | Lux |
 | 52 | by 2026-12-14 | The tab icon is `favicon.svg`: the LN mark on a tilted Ink tile over a Pink tile, with the PNG as fallback. Amends decision 21. | Records the icon the live site already uses. | Live site |
+| 53 | 2026-12-16 | Link previews use `og.png` (1200 × 630), a crop of the live hero, with a large Twitter card. | LinkedIn showed a stock photo because the site had no preview image. | Lux |
 
 ### Open questions
 
