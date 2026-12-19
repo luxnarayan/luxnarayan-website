@@ -51,7 +51,7 @@ I write about that, and about living and mining stories, in my newsletter.
 ### Proof strip
 
 - **2 million+ views** of my TED talk
-- **#1 featured Zoom AI app**, and Zoom's App of the Month for February 2025
+- **Topped Zoom in 3 categories** (has been #1 in education, employee engagement and AI), and Zoom's App of the Month for February 2025
 - **Author** of *Name, Place, Animal, Thing* (2021)
 
 ---
@@ -120,7 +120,7 @@ It runs on the chat people are already in. No QR code, no second app, no phone.
 
 ### Proof
 
-**Zoom's top pick, three times over.** StreamAlive is the #1 featured Zoom AI app, the #1 featured Zoom education app and the #1 featured Zoom employee engagement app. It was Zoom's App of the Month in February 2025.
+**Zoom's top pick, three times over.** StreamAlive has been the #1 featured app in Zoom's education, employee engagement and AI categories, and still tops education some weeks. It was Zoom's App of the Month in February 2025.
 
 **From 66.9% to 93.1% of children taking part.** Svitlo School gives free online English lessons to more than 4,000 Ukrainian children whose education has been disrupted by war. In a 2026 pilot in its Zoom lessons, the share of children actively taking part rose from 66.9% to 93.1%.
 Read the Svitlo School story → https://www.streamalive.com/customer-stories/svitlo-school
