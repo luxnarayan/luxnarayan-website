@@ -48,7 +48,7 @@ Facts for building the site. Everything here is confirmed by Lux or taken from h
 - Also available through a PowerPoint add-in, a Chrome extension, and embeds in Gamma and Canva.
 - Who uses it: trainers, educators, online instructors, webinar hosts.
 - More than 10,000 presenters have tried StreamAlive.
-- Zoom marketplace: #1 featured Zoom AI app, #1 featured Zoom education app, #1 featured Zoom employee engagement app. Zoom's App of the Month, February 2025.
+- Zoom marketplace: has been #1 featured in education, employee engagement and AI (AI only briefly); #1 in education intermittently, including Dec 2026 (Lux, Dec 19). Always say "has been", never "is". Zoom's App of the Month, February 2025.
 - Largest audiences seen: 45,000 for a game show on YouTube, 5,000 for a company all-hands, 1,500 for education on YouTube. A typical trainer's session is about 30 people.
 - Lux's own lines, usable verbatim:
   - "Unmute the audience."
