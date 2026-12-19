@@ -60,7 +60,7 @@ Facts for building the site. Everything here is confirmed by Lux or taken from h
 
 ## Talks and book
 
-- TED talk on what he learned from 2,000 obituaries about how to live. More than 2 million views.
+- TED talk on what he learned from 2,000 obituaries about how to live. Given at TEDNYC (Idea Search, Jan 2017, TED HQ in New York): an official TED talk, not the main TED conference. Nearly 2M views. Say "TED speaker" or "Spoke at TED in New York, nearly 2M views"; never "TED main stage". Featured on NPR's TED Radio Hour, episode "Dying Well" (Sept 2018).
   - Link: https://www.ted.com/talks/lux_narayan_what_i_learned_from_2_000_obituaries
 - Book: "Name, Place, Animal, Thing" (2021), an Amazon bestseller. A modern fable about giving a better answer to "so, what do you do?" than a job title.
   - Link: https://geni.us/NPAT

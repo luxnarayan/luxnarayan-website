@@ -50,7 +50,7 @@ I write about that, and about living and mining stories, in my newsletter.
 
 ### Proof strip
 
-- **2 million+ views** of my TED talk
+- **Nearly 2M views** of my TED talk
 - **Topped Zoom in 3 categories** (has been #1 in education, employee engagement and AI), and Zoom's App of the Month for February 2025
 - **Author** of *Name, Place, Animal, Thing* (2021)
 
@@ -143,7 +143,7 @@ A TED talk and a book
 
 ### The talk (H3): What I learned from 2,000 obituaries
 
-A TED talk about what 2,000 obituaries taught me about how to live. It has been watched more than 2 million times. I won't spoil it here.
+A TED talk about what 2,000 obituaries taught me about how to live. I gave it at TED in New York, and it has been watched nearly 2 million times. It was also featured on NPR's TED Radio Hour, in an episode called "Dying Well." I won't spoil it here.
 
 **Photo credit:** Photo: Ryan Lash
 
