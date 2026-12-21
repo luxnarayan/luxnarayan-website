@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joker control</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Joker">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/live/live.css">
+<style>
+.pad{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pad.five{grid-template-columns:repeat(5,minmax(0,1fr))}.pad.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#suitrow{margin-bottom:10px}
+.k{background:var(--card);color:#151515;font:800 26px/1 Inter,system-ui,sans-serif;min-height:66px}
+.k.suitk{font-size:40px;min-height:76px}.k.red{color:#c8162c}
+.k.on{background:var(--gold);outline:3px solid #fff}
+.sel{font:800 28px/1.15 Inter,system-ui,sans-serif;color:var(--ink);margin:16px 0 10px;min-height:1.15em}.sel.red{color:#ff6b7a}
+.ready{margin-top:12px;padding:16px;border-radius:14px;font-weight:700;font-size:20px;text-align:center}
+.ready.ok{background:#1aa865;color:#fff;font-size:26px}.ready.bad{background:#b3122a;color:#fff}.ready.work{background:#0006;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ended{padding:14px;border-radius:14px;background:#0006;margin-top:10px}
+hr{border:0;border-top:1px solid #ffffff22;margin:28px 0 4px}
+a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <h1>Joker control</h1>
+  <form id="gateform"><label for="gatekey">Passcode</label><input id="gatekey" type="password" autocomplete="current-password"><button class="go">Open</button></form>
+  <p class="msg" id="gatemsg"></p>
+</div>
+<main id="panel" hidden>
+  <div id="live">
+    <div class="pad" id="suitrow"></div>
+    <div class="pad five" id="v1"></div>
+    <div class="pad five" id="v2"></div>
+    <div class="pad three" id="v3"></div>
+    <p class="sel" id="sel">Pick a suit and a value</p>
+    <button class="go" id="confirm" disabled>Confirm</button>
+    <div class="ready" id="ready" hidden></div>
+    <div class="row"><button class="ghost" id="clear">Clear</button><a class="ghost" href="/live/" style="display:inline-flex;align-items:center;border-radius:12px;text-decoration:none">Screen view</a></div>
+  </div>
+  <div class="ended" id="endedbox" hidden><p style="margin:0">The show is off. /live shows only your text.</p></div>
+  <hr>
+  <label for="after">After the show, /live says</label>
+  <textarea id="after" placeholder="Catch me next on Jan 26th at ..."></textarea>
+  <button class="danger" id="end">End show</button>
+  <button class="ghost" id="resume" style="width:100%;margin-top:10px" hidden>Start the show again</button>
+  <p class="msg" id="msg"></p>
+  <p style="margin-top:18px"><a href="/live/admin/">Upload a new clip</a></p>
+</main>
+<script src="/live/joker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const {SUITS,NAMES,full}=Joker;
+let selS=null, selR=null, busy=false, fail=null, s={}, textDirty=false;
+const T=ch=>ch+'\uFE0E';
+$('suitrow').innerHTML=SUITS.map(([k,g,n])=>`<button class="k suitk${/[HD]/.test(k)?' red':''}" data-s="${k}" aria-label="${n}">${T(g)}</button>`).join('');
+[['A','2','3','4','5'],['6','7','8','9','10'],['J','Q','K']].forEach((r,i)=>{$(['v1','v2','v3'][i]).innerHTML=r.map(x=>`<button class="k" data-r="${x}" aria-label="${NAMES[x]||x}">${x}</button>`).join('');});
+function showSel(){
+  document.querySelectorAll('.k[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===selS));
+  document.querySelectorAll('.k[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===selR));
+  const c=selS&&selR?selR+selS:null;
+  $('sel').textContent=c?full(c):'Pick a suit and a value'; $('sel').classList.toggle('red',!!c&&/[HD]$/.test(c));
+  $('confirm').disabled=!c||busy||s.mode!=='show'||!(s.cards||[]).includes(c);
+  if(c&&s.mode==='show'&&s.cards&&!s.cards.includes(c)) $('sel').textContent=full(c)+': no video';
+}
+function setReady(kind,text){ const r=$('ready'); r.hidden=!text; r.className='ready '+kind; r.textContent=text||''; }
+function showLive(){
+  const on=s.mode==='show'; $('live').hidden=!on; $('endedbox').hidden=on; $('resume').hidden=on||!s.show; $('end').hidden=!on;
+  if(!textDirty&&document.activeElement!==$('after')) $('after').value=s.afterText||'';
+  if(busy) return; if(fail) return setReady('bad',fail);
+  if(!s.pick) return setReady('work','');
+  if(s.loaded&&s.loaded.pickAt===s.pick.at) setReady('ok','Ready: '+full(s.pick.card));
+  else setReady('work','Waiting for the screen: '+full(s.pick.card));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.k'); if(!b) return; if(b.dataset.s) selS=b.dataset.s; if(b.dataset.r) selR=b.dataset.r; showSel();});
+$('confirm').addEventListener('click',async()=>{
+  const c=selR+selS; busy=true; fail=null; showSel(); setReady('work','Saving…');
+  try{ await Joker.call('/admin/pick',{json:{card:c}}); await refresh(); }catch(e){ fail='Not saved ('+e.message+'). Try again.'; }
+  busy=false; showSel(); showLive();
+});
+$('clear').addEventListener('click',async()=>{ selS=selR=null; fail=null; showSel(); try{ await Joker.call('/admin/clear',{json:{}}); await refresh(); }catch(e){ fail='Could not clear. Try again.'; showLive(); } });
+$('after').addEventListener('input',()=>{textDirty=true});
+$('after').addEventListener('change',async()=>{ try{ await Joker.call('/admin/text',{json:{afterText:$('after').value}}); textDirty=false; $('msg').textContent='Saved.'; }catch(e){ $('msg').textContent='Not saved: '+e.message; } });
+$('end').addEventListener('click',async()=>{
+  try{ await Joker.call('/admin/end',{json:{afterText:$('after').value}}); textDirty=false; selS=selR=null; showSel(); $('msg').textContent='Show ended. /live now shows your text.'; await refresh(); }
+  catch(e){ $('msg').textContent='Could not end the show: '+e.message; }
+});
+$('resume').addEventListener('click',async()=>{ try{ await Joker.call('/admin/resume',{json:{}}); $('msg').textContent=''; await refresh(); }catch(e){ $('msg').textContent=e.message; } });
+async function refresh(){ s=await Joker.call('/admin/status'); showLive(); showSel(); }
+Joker.gate(()=>{ $('panel').hidden=false; showSel(); refresh().catch(()=>{}); setInterval(()=>{ if(!busy) refresh().catch(()=>{}); },1500); });
+}
+</script>
+</body>
+</html>
