@@ -149,6 +149,12 @@ A TED talk about what 2,000 obituaries taught me about how to live. It has been 
 
 **Button:** Watch the TED talk → https://www.ted.com/talks/lux_narayan_what_i_learned_from_2_000_obituaries
 
+On the radio
+
+I talked with Guy Raz on NPR's TED Radio Hour about what obituaries teach us about lives well lived.
+
+**Button:** Listen on NPR → https://www.npr.org/2018/09/07/645360945/lux-narayan-what-do-obituaries-teach-us-about-lives-well-lived
+
 ### The book (H3): Name, Place, Animal, Thing
 
 Someone asks, "So, what do you do?" and you answer with a job title. *Name, Place, Animal, Thing* (2021) is a modern fable about giving a better answer than that. It is an Amazon bestseller.

@@ -186,6 +186,8 @@ section { background: var(--bg); color: var(--fg); padding-block: var(--section-
 .cell:first-child { padding-left: 0; border-left: 0; }
 .cell:last-child { padding-right: 0; }
 .cell > :last-child { margin-bottom: 0; }
+.radio { margin-top: var(--space-32); padding-top: var(--space-32); border-top: 1px solid var(--line); }
+.radio > :last-child { margin-bottom: 0; }
 .cell p { color: var(--muted); }
 .cell p .link { color: var(--fg); }
 
