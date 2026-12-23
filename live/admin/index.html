@@ -71,6 +71,9 @@ $('after').addEventListener('input',()=>{$('after').dataset.touched=1});
 $('up').addEventListener('submit',async e=>{
   e.preventDefault(); if(busy) return;
   const clip=$('clip').files[0], call=$('callouts').files[0]; if(!clip) return;
+  const dims=await new Promise(r=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;const u=URL.createObjectURL(clip);const done=x=>{URL.revokeObjectURL(u);r(x)};v.onloadedmetadata=()=>done([v.videoWidth,v.videoHeight]);v.onerror=()=>done(null);setTimeout(()=>done(null),8000);v.src=u;});
+  if(dims&&Math.max(...dims)>0&&Math.max(...dims)<1000){ $('msg').classList.add('err'); $('msg').textContent=`This copy of the clip is only ${dims[0]}×${dims[1]}. Your phone shrank it when you picked it from Photos, and the card can't be found at that size. AirDrop the clip to your laptop and upload it there, or save it to Files first and pick it with Choose File.`; return; }
+  $('msg').classList.remove('err');
   busy=true; $('go').disabled=true; $('msg').textContent='Starting…'; bar(0);
   try{
     const CH=19*1024*1024, n=f=>f?Math.ceil(f.size/CH):0;
