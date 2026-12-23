@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joker upload</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Joker upload">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/live/live.css">
+<style>
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.samples img{width:100%;border-radius:10px;background:#0006;aspect-ratio:9/16;object-fit:cover}
+.stage{font-weight:700;color:var(--ink);font-size:18px}
+.err{color:#ff8a96;font-weight:600}
+small{color:var(--dim)}
+a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <h1>Joker upload</h1>
+  <form id="gateform"><label for="gatekey">Passcode</label><input id="gatekey" type="password" autocomplete="current-password"><button class="go">Open</button></form>
+  <p class="msg" id="gatemsg"></p>
+</div>
+<main id="panel" hidden>
+  <h1>New show clip</h1>
+  <form id="up">
+    <label for="clip">Your clip (the double reveal)</label>
+    <input id="clip" type="file" accept="video/*" required>
+    <label for="callouts">Spoken callouts <small>(optional)</small></label>
+    <input id="callouts" type="file" accept="video/*,audio/*">
+    <small>Ace to king, then "of clubs", "of hearts", "of diamonds", "of spades", each said twice, with a short pause between.</small>
+    <label for="after">After the show, /live says</label>
+    <textarea id="after" placeholder="Catch me next on Jan 26th at ..."></textarea>
+    <button class="go" id="go">Upload</button>
+  </form>
+  <div class="bar" id="bar" hidden><i></i></div>
+  <p class="msg" id="msg"></p>
+  <section id="status" hidden>
+    <h2>Latest clip</h2>
+    <p class="stage" id="stage"></p>
+    <p id="note"></p>
+    <div class="samples" id="samples" hidden></div>
+    <p id="samplehint" hidden><small>Your card replaced with the queen of hearts, at three moments. If the card sits right, you're done.</small></p>
+  </section>
+  <p style="margin-top:24px"><a href="/live/control/">Control panel</a> · <a href="/live/">Screen view</a></p>
+</main>
+<script src="/live/joker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let busy=false, sampleId=null;
+const STAGES={uploading:'Uploading…',queued:'Waiting for a renderer…',preparing:'Finding your card…',rendering:'Making the 52 card videos',ready:'Ready. /live shows the new clip.',error:'Something went wrong'};
+async function refresh(){
+  const s=await Joker.call('/admin/status'); const p=s.pending;
+  if(!$('after').value&&!$('after').dataset.touched) $('after').value=s.afterText||'';
+  if(!p){ $('status').hidden=true; return; }
+  $('status').hidden=false;
+  let t=STAGES[p.stage]||p.stage; if(p.stage==='rendering') t+=`: ${p.done||0} of 52`;
+  $('stage').textContent=t;
+  $('note').textContent=p.error||p.note||''; $('note').className=p.stage==='error'?'err':'';
+  const have=['rendering','ready'].includes(p.stage);
+  $('samples').hidden=$('samplehint').hidden=!have;
+  if(have&&sampleId!==p.id){ sampleId=p.id; $('samples').innerHTML=s.samples.map(u=>`<img src="${u}?t=${Date.now()}" alt="Sample frame">`).join(''); }
+}
+function bar(f){ $('bar').hidden=f==null; $('bar').firstElementChild.style.width=((f||0)*100)+'%'; }
+$('after').addEventListener('input',()=>{$('after').dataset.touched=1});
+$('up').addEventListener('submit',async e=>{
+  e.preventDefault(); if(busy) return;
+  const clip=$('clip').files[0], call=$('callouts').files[0]; if(!clip) return;
+  busy=true; $('go').disabled=true; $('msg').textContent='Starting…'; bar(0);
+  try{
+    const CH=19*1024*1024, n=f=>f?Math.ceil(f.size/CH):0;
+    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call)}});
+    const total=n(clip)+n(call); let sent=0;
+    for(const [kind,f] of [['clip',clip],['callouts',call]]){
+      if(!f) continue;
+      for(let i=0;i<n(f);i++){
+        $('msg').textContent=`Uploading ${kind==='clip'?'your clip':'callouts'}… part ${i+1} of ${n(f)}`;
+        let ok=false;
+        for(let k=0;k<3&&!ok;k++){ try{ await Joker.call(`/admin/upload/${id}/${kind}/${i}`,{method:'PUT',body:f.slice(i*CH,(i+1)*CH)}); ok=true; }catch(err){ if(k===2) throw err; await new Promise(r=>setTimeout(r,2000)); } }
+        sent++; bar(sent/total);
+      }
+    }
+    await Joker.call(`/admin/upload/${id}/finish`,{json:{}});
+    $('msg').textContent='Uploaded. You can close this page; it carries on without you.'; bar(null);
+  }catch(err){ $('msg').textContent='Upload failed: '+err.message; bar(null); }
+  busy=false; $('go').disabled=false; refresh().catch(()=>{});
+});
+Joker.gate(()=>{ $('panel').hidden=false; refresh().catch(()=>{}); setInterval(()=>refresh().catch(()=>{}),4000); });
+}
+</script>
+</body>
+</html>
