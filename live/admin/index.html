@@ -33,7 +33,9 @@ a{color:var(--dim)}
     <input id="clip" type="file" accept="video/*" required>
     <label for="callouts">Spoken callouts <small>(optional)</small></label>
     <input id="callouts" type="file" accept="video/*,audio/*">
-    <small>Ace to king, then "of clubs", "of hearts", "of diamonds", "of spades", each said twice, with a short pause between.</small>
+    <small><b>Say, with a short pause after each:</b> ace, 2, 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, king, then clubs, hearts, diamonds, spades.</small>
+    <label for="suits">Said the suits in another order? <small>(optional)</small></label>
+    <input id="suits" type="text" placeholder="clubs, hearts, diamonds, spades" autocomplete="off">
     <label class="tick"><input id="quick" type="checkbox"> Quick test (8 cards): only the 7 and king of each suit</label>
     <label for="after">After the show, /live says</label>
     <textarea id="after" placeholder="Catch me next on Jan 26th at ..."></textarea>
@@ -73,13 +75,15 @@ $('after').addEventListener('input',()=>{$('after').dataset.touched=1});
 $('up').addEventListener('submit',async e=>{
   e.preventDefault(); if(busy) return;
   const clip=$('clip').files[0], call=$('callouts').files[0]; if(!clip) return;
+  const sw=$('suits').value.toLowerCase().match(/club|heart|diamond|spade/g)||[]; const suits=sw.map(w=>w[0].toUpperCase()).join('');
+  if($('suits').value.trim()&&!(suits.length===4&&new Set(suits).size===4)){ $('msg').classList.add('err'); $('msg').textContent='Type the four suits in the order you said them, for example: spades, hearts, clubs, diamonds.'; return; }
   const dims=await new Promise(r=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;const u=URL.createObjectURL(clip);const done=x=>{URL.revokeObjectURL(u);r(x)};v.onloadedmetadata=()=>done([v.videoWidth,v.videoHeight]);v.onerror=()=>done(null);setTimeout(()=>done(null),8000);v.src=u;});
   if(dims&&Math.max(...dims)>0&&Math.max(...dims)<1000){ $('msg').classList.add('err'); $('msg').textContent=`This copy of the clip is only ${dims[0]}×${dims[1]}. Your phone shrank it when you picked it from Photos, and the card can't be found at that size. AirDrop the clip to your laptop and upload it there, or save it to Files first and pick it with Choose File.`; return; }
   $('msg').classList.remove('err');
   busy=true; $('go').disabled=true; $('msg').textContent='Starting…'; bar(0);
   try{
     const CH=19*1024*1024, n=f=>f?Math.ceil(f.size/CH):0;
-    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call),quick:$('quick').checked}});
+    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call),quick:$('quick').checked,suits}});
     const total=n(clip)+n(call); let sent=0;
     for(const [kind,f] of [['clip',clip],['callouts',call]]){
       if(!f) continue;
