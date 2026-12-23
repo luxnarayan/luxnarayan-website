@@ -17,6 +17,7 @@
 .k{background:var(--card);color:#151515;font:800 26px/1 Inter,system-ui,sans-serif;min-height:66px}
 .k.suitk{font-size:40px;min-height:76px}.k.red{color:#c8162c}
 .k.on{background:var(--gold);outline:3px solid #fff}
+.k:disabled{opacity:.25}
 .sel{font:800 28px/1.15 Inter,system-ui,sans-serif;color:var(--ink);margin:16px 0 10px;min-height:1.15em}.sel.red{color:#ff6b7a}
 .ready{margin-top:12px;padding:16px;border-radius:14px;font-weight:700;font-size:20px;text-align:center}
 .ready.ok{background:#1aa865;color:#fff;font-size:26px}.ready.bad{background:#b3122a;color:#fff}.ready.work{background:#0006;color:var(--ink)}
@@ -69,13 +70,15 @@ function showSel(){
   $('sel').textContent=c?full(c):'Pick a suit and a value'; $('sel').classList.toggle('red',!!c&&/[HD]$/.test(c));
   $('confirm').disabled=!c||busy||s.mode!=='show'||!(s.cards||[]).includes(c);
   if(c&&s.mode==='show'&&s.cards&&!s.cards.includes(c)) $('sel').textContent=full(c)+': no video';
+  const have=s.mode==='show'&&s.cards&&s.cards.length<52?s.cards:null;  // quick test: grey out cards with no video
+  document.querySelectorAll('.k[data-r]').forEach(b=>{b.disabled=!!have&&!have.some(x=>x.slice(0,-1)===b.dataset.r&&(!selS||x.endsWith(selS)));});
 }
 function setReady(kind,text){ const r=$('ready'); r.hidden=!text; r.className='ready '+kind; r.textContent=text||''; }
 function showLive(){
   $('loading').hidden=true;
   const on=s.mode==='show'; $('live').hidden=!on; $('endedbox').hidden=on;
   if(!on){ const p=s.pending; let t='The show is off. /live shows only your text.';
-    if(p&&p.stage!=='ready'&&p.stage!=='error') t='Your new clip is still being made'+(p.stage==='rendering'?` (${p.done||0} of 52 cards)`:'')+'. The cards appear here when it is done.';
+    if(p&&p.stage!=='ready'&&p.stage!=='error') t='Your new clip is still being made'+(p.stage==='rendering'?` (${p.done||0} of ${p.total||52} cards)`:'')+'. The cards appear here when it is done.';
     else if(p&&p.stage==='error') t='The last upload did not work: '+(p.error||'see the upload page')+'.';
     else if(!s.show) t='No show yet. Upload a clip, and the cards appear here once it is ready.';
     $('endedtext').textContent=t; } $('resume').hidden=on||!s.show; $('end').hidden=!on;

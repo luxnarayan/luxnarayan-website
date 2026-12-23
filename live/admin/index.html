@@ -15,6 +15,7 @@
 .samples img{width:100%;border-radius:10px;background:#0006;aspect-ratio:9/16;object-fit:cover}
 .stage{font-weight:700;color:var(--ink);font-size:18px}
 .err{color:#ff8a96;font-weight:600}
+.tick{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:14px}.tick input{width:22px;height:22px;margin:0}
 small{color:var(--dim)}
 a{color:var(--dim)}
 </style>
@@ -33,6 +34,7 @@ a{color:var(--dim)}
     <label for="callouts">Spoken callouts <small>(optional)</small></label>
     <input id="callouts" type="file" accept="video/*,audio/*">
     <small>Ace to king, then "of clubs", "of hearts", "of diamonds", "of spades", each said twice, with a short pause between.</small>
+    <label class="tick"><input id="quick" type="checkbox"> Quick test (8 cards): only the 7 and king of each suit</label>
     <label for="after">After the show, /live says</label>
     <textarea id="after" placeholder="Catch me next on Jan 26th at ..."></textarea>
     <button class="go" id="go">Upload</button>
@@ -44,7 +46,7 @@ a{color:var(--dim)}
     <p class="stage" id="stage"></p>
     <p id="note"></p>
     <div class="samples" id="samples" hidden></div>
-    <p id="samplehint" hidden><small>Your card replaced with the queen of hearts, at three moments. If the card sits right, you're done.</small></p>
+    <p id="samplehint" hidden><small>Placement check, not three cards: the queen of hearts on your card at 3 moments of your second raise (early, middle, late). They look alike when you hold the card still. If the queen sits squarely on your card in all 3, the render is good.</small></p>
   </section>
   <p style="margin-top:24px"><a href="/live/control/">Control panel</a> · <a href="/live/">Screen view</a></p>
 </main>
@@ -53,13 +55,13 @@ a{color:var(--dim)}
 {
 const $=id=>document.getElementById(id);
 let busy=false, sampleId=null;
-const STAGES={uploading:'Uploading…',queued:'Waiting for a renderer…',preparing:'Finding your card…',rendering:'Making the 52 card videos',ready:'Ready. /live shows the new clip.',error:'Something went wrong'};
+const STAGES={uploading:'Uploading…',queued:'Waiting for a renderer…',preparing:'Finding your card…',rendering:'Making the card videos',ready:'Ready. /live shows the new clip.',error:'Something went wrong'};
 async function refresh(){
   const s=await Joker.call('/admin/status'); const p=s.pending;
   if(!$('after').value&&!$('after').dataset.touched) $('after').value=s.afterText||'';
   if(!p){ $('status').hidden=true; return; }
   $('status').hidden=false;
-  let t=STAGES[p.stage]||p.stage; if(p.stage==='rendering') t+=`: ${p.done||0} of 52`;
+  let t=STAGES[p.stage]||p.stage; if(p.stage==='rendering') t+=`: ${p.done||0} of ${p.total||52}`;
   $('stage').textContent=t;
   $('note').textContent=p.error||p.note||''; $('note').className=p.stage==='error'?'err':'';
   const have=['rendering','ready'].includes(p.stage);
@@ -77,7 +79,7 @@ $('up').addEventListener('submit',async e=>{
   busy=true; $('go').disabled=true; $('msg').textContent='Starting…'; bar(0);
   try{
     const CH=19*1024*1024, n=f=>f?Math.ceil(f.size/CH):0;
-    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call)}});
+    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call),quick:$('quick').checked}});
     const total=n(clip)+n(call); let sent=0;
     for(const [kind,f] of [['clip',clip],['callouts',call]]){
       if(!f) continue;
