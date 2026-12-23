@@ -33,7 +33,8 @@ a{color:var(--dim)}
   <p class="msg" id="gatemsg"></p>
 </div>
 <main id="panel" hidden>
-  <div id="live">
+  <p class="sel" id="loading">Loading…</p>
+  <div id="live" hidden>
     <div class="pad" id="suitrow"></div>
     <div class="pad five" id="v1"></div>
     <div class="pad five" id="v2"></div>
@@ -43,11 +44,11 @@ a{color:var(--dim)}
     <div class="ready" id="ready" hidden></div>
     <div class="row"><button class="ghost" id="clear">Clear</button><a class="ghost" href="/live/" style="display:inline-flex;align-items:center;border-radius:12px;text-decoration:none">Screen view</a></div>
   </div>
-  <div class="ended" id="endedbox" hidden><p style="margin:0">The show is off. /live shows only your text.</p></div>
+  <div class="ended" id="endedbox" hidden><p style="margin:0" id="endedtext">The show is off. /live shows only your text.</p></div>
   <hr>
   <label for="after">After the show, /live says</label>
   <textarea id="after" placeholder="Catch me next on Jan 26th at ..."></textarea>
-  <button class="danger" id="end">End show</button>
+  <button class="danger" id="end" hidden>End show</button>
   <button class="ghost" id="resume" style="width:100%;margin-top:10px" hidden>Start the show again</button>
   <p class="msg" id="msg"></p>
   <p style="margin-top:18px"><a href="/live/admin/">Upload a new clip</a></p>
@@ -71,7 +72,13 @@ function showSel(){
 }
 function setReady(kind,text){ const r=$('ready'); r.hidden=!text; r.className='ready '+kind; r.textContent=text||''; }
 function showLive(){
-  const on=s.mode==='show'; $('live').hidden=!on; $('endedbox').hidden=on; $('resume').hidden=on||!s.show; $('end').hidden=!on;
+  $('loading').hidden=true;
+  const on=s.mode==='show'; $('live').hidden=!on; $('endedbox').hidden=on;
+  if(!on){ const p=s.pending; let t='The show is off. /live shows only your text.';
+    if(p&&p.stage!=='ready'&&p.stage!=='error') t='Your new clip is still being made'+(p.stage==='rendering'?` (${p.done||0} of 52 cards)`:'')+'. The cards appear here when it is done.';
+    else if(p&&p.stage==='error') t='The last upload did not work: '+(p.error||'see the upload page')+'.';
+    else if(!s.show) t='No show yet. Upload a clip, and the cards appear here once it is ready.';
+    $('endedtext').textContent=t; } $('resume').hidden=on||!s.show; $('end').hidden=!on;
   if(!textDirty&&document.activeElement!==$('after')) $('after').value=s.afterText||'';
   if(busy) return; if(fail) return setReady('bad',fail);
   if(!s.pick) return setReady('work','');
