@@ -43,7 +43,8 @@ a{color:var(--dim)}
   </form>
   <div id="remake" hidden style="margin-top:12px">
     <button class="ghost" id="remakebtn" style="width:100%">Re-make from my last clip</button>
-    <small>Uses the clip and voice recording you last uploaded, with the Quick test and suit-order settings above. Nothing to upload.</small>
+    <label class="tick"><input id="voice" type="checkbox"> Use my spoken callouts (left off, the card appears in silence)</label>
+    <small>Uses the clip you last uploaded, with the Quick test and suit-order settings above. Nothing to upload.</small>
   </div>
   <div class="bar" id="bar" hidden><i></i></div>
   <p class="msg" id="msg"></p>
@@ -95,7 +96,7 @@ function suitOrder(){
 $('remakebtn').addEventListener('click',async()=>{
   if(busy) return; const suits=suitOrder(); if(suits===false) return;
   $('msg').classList.remove('err'); $('remakebtn').disabled=true; $('msg').textContent='Starting…';
-  try{ await Joker.call('/admin/rerender',{json:{quick:$('quick').checked,suits}}); $('msg').textContent='Making the videos again from your last clip.'; sampleId=null; }
+  try{ await Joker.call('/admin/rerender',{json:{quick:$('quick').checked,suits,voice:$('voice').checked}}); $('msg').textContent='Making the videos again from your last clip.'; sampleId=null; }
   catch(e){ $('msg').classList.add('err'); $('msg').textContent='Could not start: '+e.message; }
   refresh().catch(()=>{});
 });
