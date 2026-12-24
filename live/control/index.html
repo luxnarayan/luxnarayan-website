@@ -43,7 +43,7 @@ a{color:var(--dim)}
     <p class="sel" id="sel">Pick a suit and a value</p>
     <button class="go" id="confirm" disabled>Confirm</button>
     <div class="ready" id="ready" hidden></div>
-    <div class="row"><button class="ghost" id="clear">Clear</button><a class="ghost" href="/live/" style="display:inline-flex;align-items:center;border-radius:12px;text-decoration:none">Screen view</a><a class="ghost" href="/live/admin/?v=7" style="display:inline-flex;align-items:center;border-radius:12px;text-decoration:none">Admin view</a></div>
+    <div class="row"><button class="ghost" id="clear">Clear</button><a class="ghost" href="/live/" style="display:inline-flex;align-items:center;border-radius:12px;text-decoration:none">Screen view</a><a class="ghost" href="/live/admin/?v=8" style="display:inline-flex;align-items:center;border-radius:12px;text-decoration:none">Admin view</a></div>
   </div>
   <div class="ended" id="endedbox" hidden><p style="margin:0" id="endedtext">The show is off. /live shows only your text.</p></div>
   <hr>
@@ -86,7 +86,8 @@ function showLive(){
   if(busy) return; if(fail) return setReady('bad',fail);
   if(!s.pick) return setReady('work','');
   if(s.loaded&&s.loaded.pickAt===s.pick.at) setReady('ok','Ready: '+full(s.pick.card));
-  else setReady('work','Waiting for the screen: '+full(s.pick.card));
+  else if(s.screenAge!=null&&s.screenAge<6000) setReady('work','Loading on the screen: '+full(s.pick.card));
+  else setReady('work','Saved: '+full(s.pick.card)+'. No screen is open, so it loads when you open Screen view.');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.k'); if(!b) return; if(b.dataset.s) selS=b.dataset.s; if(b.dataset.r) selR=b.dataset.r; showSel();});
 $('confirm').addEventListener('click',async()=>{
