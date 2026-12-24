@@ -60,7 +60,16 @@ a{color:var(--dim)}
 <script>
 {
 const $=id=>document.getElementById(id);
-let busy=false, sampleId=null;
+let busy=false, sampleId=null, cur=null, lock=null;
+// a phone pauses a page it can't see; tell Lux, and resend the stalled part the moment he's back
+document.addEventListener('visibilitychange',()=>{
+  if(!busy) return;
+  if(document.hidden){ if(cur) cur.mark(); document.title='Upload paused, come back'; return; }
+  document.title='Joker upload';
+  if(cur){ cur.mark(); cur.ac.abort(); }
+  if(navigator.wakeLock) navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{});
+});
+window.addEventListener('beforeunload',e=>{ if(busy){ e.preventDefault(); e.returnValue=''; } });
 const STAGES={uploading:'Uploading…',queued:'Waiting for a renderer…',preparing:'Finding your card…',rendering:'Making the card videos',ready:'Ready. /live shows the new clip.',error:'Something went wrong'};
 async function refresh(){
   const s=await Joker.call('/admin/status'); const p=s.pending;
@@ -98,6 +107,7 @@ $('up').addEventListener('submit',async e=>{
   if(dims&&Math.max(...dims)>0&&Math.max(...dims)<1000){ $('msg').classList.add('err'); $('msg').textContent=`This copy of the clip is only ${dims[0]}×${dims[1]}. Your phone shrank it when you picked it from Photos, and the card can't be found at that size. AirDrop the clip to your laptop and upload it there, or save it to Files first and pick it with Choose File.`; return; }
   $('msg').classList.remove('err');
   busy=true; $('go').disabled=true; $('msg').textContent='Starting…'; bar(0);
+  if(navigator.wakeLock) navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{});
   try{
     const CH=4*1024*1024,   // small parts survive a patchy phone connection
           n=f=>f?Math.ceil(f.size/CH):0;
@@ -106,16 +116,33 @@ $('up').addEventListener('submit',async e=>{
     for(const [kind,f] of [['clip',clip],['callouts',call]]){
       if(!f) continue;
       for(let i=0;i<n(f);i++){
-        $('msg').textContent=`Uploading ${kind==='clip'?'your clip':'callouts'}… part ${i+1} of ${n(f)}`;
-        let ok=false;
-        for(let k=0;k<6&&!ok;k++){ try{ await Joker.call(`/admin/upload/${id}/${kind}/${i}`,{method:'PUT',body:f.slice(i*CH,(i+1)*CH)}); ok=true; }catch(err){ if(k===5||err.status) throw err; $('msg').textContent=`Connection dropped, trying part ${i+1} again…`; await new Promise(r=>setTimeout(r,[2,4,8,15,25][k]*1000)); } }
+        $('msg').textContent=`Uploading ${kind==='clip'?'your clip':'callouts'}… part ${i+1} of ${n(f)}. Keep this page on screen.`;
+        let ok=false, fails=0;
+        // read the piece into memory first, then send it. If the phone puts this page to sleep
+        // (another app, locked screen), the send in flight dies; when the page is back we resend at once.
+        const piece=await f.slice(i*CH,(i+1)*CH).arrayBuffer();
+        while(!ok){
+          const ac=new AbortController(); let away=document.hidden;
+          const to=setTimeout(()=>ac.abort(),60000);
+          cur={ac, mark:()=>{away=true;}};
+          try{ await Joker.call(`/admin/upload/${id}/${kind}/${i}`,{method:'PUT',body:piece,signal:ac.signal}); ok=true; }
+          catch(err){
+            if(err.status) throw err;
+            if(!away && ++fails>=8) throw err;   // only real drops count; time spent away from the page doesn't
+            $('msg').textContent= away ? `Paused while you were away from this page. Carrying on with part ${i+1} of ${n(f)}…`
+                                       : `The connection hiccuped on part ${i+1} of ${n(f)}. Trying again, keep this page open…`;
+            if(!away) await new Promise(r=>setTimeout(r,[2,3,5,8,12,20,30][fails-1]*1000));
+            while(document.hidden) await new Promise(r=>setTimeout(r,500));
+          }
+          finally{ clearTimeout(to); cur=null; }
+        }
         sent++; bar(sent/total);
       }
     }
     await Joker.call(`/admin/upload/${id}/finish`,{json:{}});
     $('msg').textContent='Uploaded. You can close this page; it carries on without you.'; bar(null);
-  }catch(err){ $('msg').textContent='Upload failed: '+err.message+(err.status?'':'. The connection kept dropping. Try again on Wi-Fi, and keep this page open and the phone awake until it says Uploaded.'); bar(null); }
-  busy=false; $('go').disabled=false; refresh().catch(()=>{});
+  }catch(err){ $('msg').textContent='Upload failed: '+err.message+(err.status?'':'. The connection kept dropping. Try again, and keep this page on screen until it says Uploaded.'); bar(null); }
+  busy=false; $('go').disabled=false; if(lock){ lock.release().catch(()=>{}); lock=null; } refresh().catch(()=>{});
 });
 Joker.gate(()=>{ $('panel').hidden=false; refresh().catch(()=>{}); setInterval(()=>refresh().catch(()=>{}),4000); });
 }
