@@ -52,6 +52,9 @@ a{color:var(--dim)}
   <button class="danger" id="end" hidden>End show</button>
   <button class="ghost" id="resume" style="width:100%;margin-top:10px" hidden>Start the show again</button>
   <p class="msg" id="msg"></p>
+  <hr>
+  <label class="tick" style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="site" style="width:22px;height:22px;margin:0"> Live button on luxnarayan.com</label>
+  <p style="margin-top:6px;font-size:14px">A pulsing Live button at the bottom of your homepage opens /live in a new tab. It stays up for 12 hours after End show, so people find your thank-you page, then hides itself.</p>
   <p style="margin-top:18px"><a href="/live/admin/">Upload a new clip</a></p>
 </main>
 <script src="/live/joker.js"></script>
@@ -103,7 +106,12 @@ $('end').addEventListener('click',async()=>{
   catch(e){ $('msg').textContent='Could not end the show: '+e.message; }
 });
 $('resume').addEventListener('click',async()=>{ try{ await Joker.call('/admin/resume',{json:{}}); $('msg').textContent=''; await refresh(); }catch(e){ $('msg').textContent=e.message; } });
-async function refresh(){ s=await Joker.call('/admin/status'); showLive(); showSel(); }
+async function refresh(){ s=await Joker.call('/admin/status'); if(!siteBusy) $('site').checked=!!s.site; showLive(); showSel(); }
+let siteBusy=false;
+$('site').addEventListener('change',async()=>{ siteBusy=true; const on=$('site').checked;
+  try{ await Joker.call('/admin/site',{json:{on}}); $('msg').textContent=on?'The Live button is on your homepage.':'The Live button is off.'; }
+  catch(e){ $('site').checked=!on; $('msg').textContent='Could not change the Live button. Try again.'; }
+  siteBusy=false; });
 Joker.gate(()=>{ $('panel').hidden=false; showSel(); refresh().catch(()=>{}); setInterval(()=>{ if(!busy) refresh().catch(()=>{}); },1500); });
 }
 </script>
