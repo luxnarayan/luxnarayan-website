@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 <link rel="stylesheet" href="assets/try.css">
 <script type="application/ld+json">
 {
@@ -330,6 +330,15 @@ function f(){b.classList.toggle('show', j.getBoundingClientRect().bottom<0);}
 addEventListener('scroll',f,{passive:true});f();})();
 </script>
 
+<div class="live-band" id="live-band" hidden>
+  <a class="live-btn" href="/live/?a=1" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Live now <span aria-hidden="true">→</span></a>
+</div>
+<script>
+/* Live button: asks the show's server whether Lux has it switched on; checks again every 30 s while the page is open */
+(function(){var band=document.getElementById('live-band');if(!band)return;
+function check(){if(document.hidden)return;fetch('https://joker.aluxtinas.workers.dev/state?a=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){band.hidden=!(s&&s.site);}).catch(function(){});}
+check();setInterval(check,30000);document.addEventListener('visibilitychange',check);})();
+</script>
 <footer class="footer on-ink">
   <div class="wrap footer-inner">
     <svg class="mark mark-footer" aria-hidden="true" focusable="false"><use href="#ln-mark"/></svg>
