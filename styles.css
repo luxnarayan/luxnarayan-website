@@ -422,6 +422,7 @@ a.shot { display: block; }
 .jump-label { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
 /* Live button: shown only while Lux runs a show (luxnarayan.com/live/control switches it on) */
+.live-band[hidden] { display: none; }
 .live-band { display: flex; justify-content: center; padding-block: var(--space-40); background: var(--paper); }
 .live-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 var(--space-40); border-radius: var(--radius-pill); background: var(--pink-strong); color: #fff; font: 700 var(--text-lead)/1 var(--font-sans); letter-spacing: -0.01em; text-decoration: none; animation: live-glow 2s ease-out infinite; }
 .live-btn:hover { background: var(--pink-press); }
