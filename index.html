@@ -330,12 +330,6 @@ function f(){b.classList.toggle('show', j.getBoundingClientRect().bottom<0);}
 addEventListener('scroll',f,{passive:true});f();})();
 </script>
 
-<script>
-/* Live button: asks the show's server whether Lux has it switched on; checks again every 30 s while the page is open */
-(function(){var band=document.getElementById('live-link');if(!band)return;
-function check(){if(document.hidden)return;fetch('https://joker.aluxtinas.workers.dev/state?a=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){band.hidden=!(s&&s.site);}).catch(function(){band.hidden=true;});}
-check();setInterval(check,30000);document.addEventListener('visibilitychange',check);})();
-</script>
 <footer class="footer on-ink">
   <div class="wrap footer-inner">
     <svg class="mark mark-footer" aria-hidden="true" focusable="false"><use href="#ln-mark"/></svg>
@@ -349,6 +343,12 @@ check();setInterval(check,30000);document.addEventListener('visibilitychange',ch
     </p>
   </div>
 </footer>
+<script>
+/* Live button: asks the show's server whether Lux has it switched on; checks again every 30 s while the page is open */
+(function(){var band=document.getElementById('live-link');if(!band)return;
+function check(){if(document.hidden)return;fetch('https://joker.aluxtinas.workers.dev/state?a=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){band.hidden=!(s&&s.site);}).catch(function(){band.hidden=true;});}
+check();setInterval(check,30000);document.addEventListener('visibilitychange',check);})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
