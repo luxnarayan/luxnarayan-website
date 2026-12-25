@@ -251,7 +251,7 @@ section { background: var(--bg); color: var(--fg); padding-block: var(--section-
   .grid-3 .cell + .cell { border-top: 1px solid var(--line); }
   .proof .cell { padding-block: var(--space-24); }
   .proof { margin-top: var(--space-56); }
-  .footer-links { margin-left: 0 !important; }
+  .footer-links { margin-left: 0 !important; flex-basis: 100%; }
 }
 @media (max-width: 640px) {
   .grid-2 { grid-template-columns: 1fr; }
@@ -423,7 +423,7 @@ a.shot { display: block; }
 
 /* Live button: a pink pill on its own line in the footer, shown only while Lux runs a show (luxnarayan.com/live/control switches it on) */
 .footer-live[hidden] { display: none; }
-.footer-live { flex-basis: 100%; }
+.footer-live { flex: none; display: flex; align-items: center; }
 .live-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 var(--space-32); border-radius: var(--radius-pill); background: var(--pink-strong); color: #fff; font: 700 var(--text-lead)/1 var(--font-sans); letter-spacing: -0.01em; text-decoration: none; animation: live-glow 2s ease-out infinite; }
 .live-btn:hover { background: var(--pink-press); }
 .live-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; animation: live-dot 1.2s ease-in-out infinite; }
