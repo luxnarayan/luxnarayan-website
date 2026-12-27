@@ -77,19 +77,27 @@ let TEST=Q.has('test'); try{ if(localStorage.getItem('hear-test')==='1') TEST=tr
 // the iPhone's own keyboard stops the microphone, so by default the page draws its own passcode keypad (box=c).
 // box=a: a box that only looks like a field; box=b: a text box with the real keyboard (both kept for testing)
 const BOX=Q.get('box')||'c', FAKE=BOX==='a', PIN=BOX==='c';
-const log=t=>{ if(!TEST) return; const e=$('test'); e.hidden=false; e.textContent=(t+'\n'+e.textContent).slice(0,1500); };
+let LOGBUF='';   // kept only while the app is open, never stored or sent
+const stamp=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'});
+const log=t=>{ LOGBUF=(stamp()+'  '+t+'\n'+LOGBUF).slice(0,2500); if(!TEST) return; const e=$('test'); e.hidden=false; e.textContent=LOGBUF; };
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 // his recap ends "... so the jack of clubs": find the last "<value> of <suit>" in what was heard
-const SUIT={club:'C',clubs:'C',spade:'S',spades:'S',heart:'H',hearts:'H',diamond:'D',diamonds:'D'};
+const SUIT={club:'C',clubs:'C',clove:'C',cloves:'C',spade:'S',spades:'S',spayed:'S',spaids:'S',spaded:'S',heart:'H',hearts:'H',hart:'H',harts:'H',diamond:'D',diamonds:'D',diamon:'D',diamons:'D'};
+const SOUND={to:1,too:1,for:1,ate:1,one:1};   // sound-alike values: only count with "of" before the suit
 const VAL={ace:'A',one:'A','1':'A',two:'2',to:'2',too:'2','2':'2',three:'3','3':'3',four:'4',for:'4','4':'4',five:'5','5':'5',six:'6','6':'6',
   seven:'7','7':'7',eight:'8',ate:'8','8':'8',nine:'9','9':'9',ten:'10','10':'10',jack:'J',queen:'Q',king:'K'};
 function cardIn(text){
+  // loose: "king of spades", "King of Spades", "kings of spades", "king a spades", "king spades", "king of the spades"
   const w=text.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean); let found=null;
-  for(let i=0;i+2<w.length;i++) if(w[i+1]==='of'&&VAL[w[i]]&&SUIT[w[i+2]]) found=VAL[w[i]]+SUIT[w[i+2]];
+  const val=x=>VAL[x]?x:(/es$/.test(x)&&VAL[x.slice(0,-2)])?x.slice(0,-2):(/s$/.test(x)&&VAL[x.slice(0,-1)])?x.slice(0,-1):null;
+  for(let j=1;j<w.length;j++){ if(!SUIT[w[j]]) continue;
+    let k=j-1, of=false; while(k>=0&&j-k<=3&&/^(of|off|a|the|o|uh)$/.test(w[k])){ if(w[k]!=='the') of=true; k--; }
+    const v=k>=0?val(w[k]):null; if(!v) continue; if(SOUND[v]&&!of) continue;
+    found=VAL[v]+SUIT[w[j]]; }
   return found;
 }
 let rec=null, running=false, done=false, settled=false, setOk=false, stopAt=0, timer=null;
-function stop(){ running=false; clearTimeout(timer); try{rec&&rec.abort()}catch(e){} }
+function stop(){ const s=seen; const was=running; running=false; clearTimeout(timer); try{rec&&rec.abort()}catch(e){} if(was&&!done&&s) setCard(s); else if(was&&!done) log('20 s up: no card heard'); }
 async function setCard(c){
   done=true; stop(); log('heard card: '+c+' (setting it)');
   try{ await Joker.call('/admin/pick',{json:{card:c}}); setOk=true; $('lock').classList.add('k'); const sub=document.querySelector('.box p'); sub.textContent=sub.textContent.replace(' to continue.','.'); log('set: '+c); }
@@ -99,16 +107,26 @@ async function setCard(c){
 function listen(){
   if(done||running) return;
   if(!SR){ log('this browser has no speech recognition'); return; }
-  try{rec&&rec.abort()}catch(e){}
+  seen=null; restarts=0;
+  running=true; stopAt=Date.now()+20000; timer=setTimeout(stop,20000); log('listening for 20 s'); startRec();
+}
+let seen=null, seenAt=0, restarts=0;
+function heardText(t,fin){ const c=cardIn(t); if(!c) return;
+  if(fin) return setCard(c);
+  const now=Date.now(); if(c===seen&&now-seenAt>=600) return setCard(c);   // same card still in the live text after 0.6 s
+  if(c!==seen){ seen=c; seenAt=now; setTimeout(()=>{ if(!done&&seen===c&&running) setCard(c); },900); } }
+function startRec(){
+  if(!running||done) return;
+  if(rec){ rec.onend=rec.onresult=rec.onerror=null; try{rec.abort()}catch(e){} }   // an old listener's end must not start another
   rec=new SR(); rec.lang='en-US';
   rec.onstart=()=>log('started'); rec.onaudiostart=()=>log('microphone on'); rec.onspeechstart=()=>log('hearing a voice'); rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=3;
-  running=true; stopAt=Date.now()+20000; timer=setTimeout(stop,20000); log('listening for 20 s');
-  rec.onresult=e=>{
-    for(let i=e.resultIndex;i<e.results.length;i++){
-      const r=e.results[i];
-      for(let a=0;a<r.length;a++){ const t=r[a].transcript; log((r.isFinal?'final: ':'… ')+t);
-        const c=cardIn(t); if(c&&r.isFinal){ setCard(c); return; } }
-    }
+  rec.onresult=e=>{ if(done) return;
+    let all='';
+    for(let i=0;i<e.results.length;i++) all+=' '+e.results[i][0].transcript;
+    const last=e.results[e.results.length-1]; log((last.isFinal?'heard: ':'hearing: ')+all.trim());
+    for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i];
+      for(let a=0;a<r.length;a++){ if(cardIn(r[a].transcript)){ heardText(r[a].transcript,r.isFinal); if(done) return; } } }
+    heardText(all,false);   // a card split across two pieces of text
   };
   const WHY={'not-allowed':'the microphone is blocked for this site: allow it (aA > Website Settings > Microphone > Allow)',
     'service-not-allowed':'speech recognition is off: turn on Dictation (Settings > General > Keyboard > Enable Dictation) and Siri',
@@ -116,8 +134,9 @@ function listen(){
     'audio-capture':'no microphone available (another app may be using it)','network':'no connection to Apple speech','no-speech':'heard nothing yet'};
   rec.onerror=e=>{ log('speech error: '+e.error+(WHY[e.error]?' = '+WHY[e.error]:'')); if(e.error==='not-allowed'||e.error==='service-not-allowed') running=false; };
   // the phone ends a listening session on pauses: start again until the 20 s are up
-  rec.onend=()=>{ if(running&&!done&&Date.now()<stopAt){ try{rec.start()}catch(e){} } else running=false; };
-  try{ rec.start(); }catch(e){ running=false; log('could not start: '+e.message); }
+  rec.onend=()=>{ if(running&&!done&&Date.now()<stopAt&&restarts<12){ restarts++; log('restarting'); setTimeout(startRec,150); }
+    else { if(!done&&seen&&running) setCard(seen); running=false; } };
+  try{ rec.start(); }catch(e){ log('could not start: '+e.message); if(restarts<12){ restarts++; setTimeout(startRec,300); } else running=false; }
 }
 // the spectator's tap on the box is what starts it (phones only allow the microphone after a tap)
 // one start only, on the first touch of the box
@@ -161,7 +180,7 @@ for(const ev of ['touchend','touchcancel','touchmove']) $('lock').addEventListen
 $('lock').addEventListener('contextmenu',e=>e.preventDefault());
 // three quick taps on the lock switch the test log on or off (remembered on this phone)
 let ltaps=[]; $('lock').addEventListener('click',()=>{ const t=Date.now(); ltaps=ltaps.filter(x=>t-x<1000); ltaps.push(t);
-  if(ltaps.length>=3){ ltaps=[]; TEST=!TEST; try{ localStorage.setItem('hear-test',TEST?'1':'0'); }catch(e){} $('test').hidden=!TEST; if(TEST) ready(); } });
+  if(ltaps.length>=3){ ltaps=[]; TEST=!TEST; try{ localStorage.setItem('hear-test',TEST?'1':'0'); }catch(e){} $('test').hidden=!TEST; if(TEST){ $('test').textContent=LOGBUF; ready(); } } });
 function ready(){ $('setup').hidden=true; $('main').hidden=false; if(TEST) log('test mode ('+(PIN?'box c, keypad':FAKE?'box a, no keyboard':'box b, keyboard')+'): speech '+(SR?'available':'NOT available')+' | full screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')); }
 $('peek').addEventListener('change',()=>{ $('sk').style.webkitTextSecurity=$('peek').checked?'none':'disc'; });
 $('sf').addEventListener('submit',async e=>{ e.preventDefault(); const old=Joker.key(); Joker.setKey($('sk').value.trim());
