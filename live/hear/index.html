@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Password</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Password">
+<meta name="theme-color" content="#f2f2f7">
+<style>
+/* Close-up test (Dec 27): a plain password screen on his own phone. A tap on the box quietly listens for his
+   recap ("...so the jack of clubs") for 20 seconds, sets that card, and stops. Nothing is recorded or kept,
+   and nothing typed in the box goes anywhere. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#f2f2f7;color:#1c1c1e;font:17px/1.35 -apple-system,system-ui,sans-serif}
+.box{max-width:420px;margin:0 auto;padding:calc(18vh + env(safe-area-inset-top)) 24px 24px;text-align:center}
+.lock{width:44px;height:44px;margin:0 auto 18px;color:#8e8e93}
+.lock.k{color:#7c7c82}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 22px;color:#6c6c70;font-size:15px}
+input{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid #d1d1d6;background:#fff;font:inherit;font-size:17px;color:#1c1c1e}
+input:focus{outline:2px solid #0a84ff;outline-offset:0}
+button{width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;background:#0a84ff;color:#fff;font:inherit;font-weight:600}
+.small{margin-top:26px;font-size:13px;color:#8e8e93}
+#test{margin-top:20px;text-align:left;font:12px/1.4 ui-monospace,monospace;color:#3a3a3c;white-space:pre-wrap;background:#fff;border-radius:10px;padding:10px}
+#setup{max-width:420px;margin:12vh auto 0;padding:0 24px}
+</style>
+</head>
+<body>
+<div id="setup" hidden>
+  <p>This test page sets the card on your show, so it needs your passcode once on this phone.</p>
+  <form id="sf"><input id="sk" type="password" autocomplete="current-password" placeholder="Show passcode" aria-label="Show passcode"><button>Save</button></form>
+  <p id="sm"></p>
+</div>
+<div class="box" id="main" hidden>
+  <svg class="lock" id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <h1>Enter password</h1>
+  <p>Enter your password to continue.</p>
+  <form id="pf" autocomplete="off"><input id="pw" type="password" autocomplete="off" aria-label="Password" placeholder="Password"><button>Continue</button></form>
+  <div class="small">Forgot password?</div>
+  <div id="test" hidden></div>
+</div>
+<script src="/live/joker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TEST=new URLSearchParams(location.search).has('test');
+const log=t=>{ if(!TEST) return; const e=$('test'); e.hidden=false; e.textContent=(t+'\n'+e.textContent).slice(0,1500); };
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+// his recap ends "... so the jack of clubs": find the last "<value> of <suit>" in what was heard
+const SUIT={club:'C',clubs:'C',spade:'S',spades:'S',heart:'H',hearts:'H',diamond:'D',diamonds:'D'};
+const VAL={ace:'A',one:'A','1':'A',two:'2',to:'2',too:'2','2':'2',three:'3','3':'3',four:'4',for:'4','4':'4',five:'5','5':'5',six:'6','6':'6',
+  seven:'7','7':'7',eight:'8',ate:'8','8':'8',nine:'9','9':'9',ten:'10','10':'10',jack:'J',queen:'Q',king:'K'};
+function cardIn(text){
+  const w=text.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean); let found=null;
+  for(let i=0;i+2<w.length;i++) if(w[i+1]==='of'&&VAL[w[i]]&&SUIT[w[i+2]]) found=VAL[w[i]]+SUIT[w[i+2]];
+  return found;
+}
+let rec=null, running=false, done=false, stopAt=0, timer=null;
+function stop(){ running=false; clearTimeout(timer); try{rec&&rec.abort()}catch(e){} }
+async function setCard(c){
+  done=true; stop(); log('heard card: '+c+' (setting it)');
+  try{ await Joker.call('/admin/pick',{json:{card:c}}); $('lock').classList.add('k'); log('set: '+c); }
+  catch(e){ log('could not set: '+e.message); }
+}
+function listen(){
+  if(done||running) return;
+  if(!SR){ log('this browser has no speech recognition'); return; }
+  rec=new SR(); rec.lang='en-US'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=3;
+  running=true; stopAt=Date.now()+20000; timer=setTimeout(stop,20000); log('listening for 20 s');
+  rec.onresult=e=>{
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];
+      for(let a=0;a<r.length;a++){ const t=r[a].transcript; log((r.isFinal?'final: ':'… ')+t);
+        const c=cardIn(t); if(c&&r.isFinal){ setCard(c); return; } }
+    }
+  };
+  rec.onerror=e=>log('speech error: '+e.error);
+  // the phone ends a listening session on pauses: start again until the 20 s are up
+  rec.onend=()=>{ if(running&&!done&&Date.now()<stopAt){ try{rec.start()}catch(e){} } else running=false; };
+  try{ rec.start(); }catch(e){ running=false; log('could not start: '+e.message); }
+}
+// the spectator's tap on the box is what starts it (phones only allow the microphone after a tap)
+$('pw').addEventListener('pointerdown',listen);
+$('pw').addEventListener('focus',listen);
+$('pf').addEventListener('submit',e=>{ e.preventDefault(); $('pw').value=''; $('pw').blur(); });   // nothing typed is kept or sent
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
+function ready(){ $('setup').hidden=true; $('main').hidden=false; if(TEST) log('test mode: speech '+(SR?'available':'NOT available')+' | full screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')); }
+$('sf').addEventListener('submit',async e=>{ e.preventDefault(); Joker.setKey($('sk').value.trim());
+  try{ await Joker.call('/admin/status'); ready(); }catch(err){ $('sm').textContent=err.status===401?'That passcode did not work.':'Cannot reach the show server.'; } });
+(async()=>{ if(!Joker.key()){ $('setup').hidden=false; return; } try{ await Joker.call('/admin/status'); ready(); }catch(e){ $('setup').hidden=false; } })();
+}
+</script>
+</body>
+</html>
