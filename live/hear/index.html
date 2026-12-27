@@ -98,7 +98,11 @@ let rec=null, running=false, done=false, settled=false, setOk=false, stopAt=0, t
 function stop(){ const s=seen; const was=running; running=false; clearTimeout(timer); try{rec&&rec.abort()}catch(e){} if(was&&!done&&s) setCard(s); else if(was&&!done) log('20 s up: no card heard'); }
 async function setCard(c){
   done=true; stop(); log('heard card: '+c+' (setting it)');
-  try{ await Joker.call('/admin/pick',{json:{card:c}}); setOk=true; $('lock').classList.add('k'); const sub=document.querySelector('.box p'); sub.textContent=sub.textContent.replace(' to continue.','.'); log('set: '+c); }
+  try{ await Joker.call('/admin/pick',{json:{card:c}});
+    // make the reveal ready before the site opens: start the show again if it was ended, and tick Live now
+    const r=await Promise.allSettled([Joker.call('/admin/resume',{json:{}}),Joker.call('/admin/site',{json:{on:true}})]);
+    log('show on: '+(r[0].status==='fulfilled'?'yes':'failed')+' | Live now: '+(r[1].status==='fulfilled'?'on':'failed'));
+    setOk=true; $('lock').classList.add('k'); const sub=document.querySelector('.box p'); sub.textContent=sub.textContent.replace(' to continue.','.'); log('set: '+c); }
   catch(e){ log('could not set: '+e.message); done=false; }
   settled=true;   // the card request has finished, so the page may now be left
 }
