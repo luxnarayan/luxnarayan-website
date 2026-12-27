@@ -234,6 +234,8 @@ if(PIN){
   $('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}<small>${L[n]||'&nbsp;'}</small></button>`).join('')+'<button type="button" class="gap" tabindex="-1">&nbsp;</button><button type="button" data-n="0">0<small>&nbsp;</small></button><button type="button" class="del" data-n="del">Delete</button>';
   let code=''; const dots=[...document.querySelectorAll('#dots i')];
   const show=()=>dots.forEach((d,i)=>d.classList.toggle('on',i<code.length));
+  // the wrong-code look: dots stay full a moment, shake, then clear (same for a wrong code and for 123456 with no card)
+  const wrong=()=>{ code=''; setTimeout(()=>{ $('dots').classList.add('shake'); setTimeout(()=>{ $('dots').classList.remove('shake'); show(); },380); },150); };
   // the digits live only here, to check them; they are never stored or sent. 123456 opens luxnarayan.com only
   // once his recap has been heard and the card is set: that is his sign. Before that, 123456 shakes and clears
   // like any wrong code, so he says "try again"; the next tap starts a fresh listening window if the last one ended.
@@ -246,13 +248,13 @@ if(PIN){
     show(); if(code.length<6) return;
     if(code==='123456'&&setOk){ code=''; go(); return; }
     if(code==='123456'&&!setOk&&busy){ code='';
-      if(!cur||!cur.heard){ if(cur) cur.end('code typed, no voice'); else cancelRec=true; show(); log('code right but no card: shaking'); return; }   // nothing said: shake at once
+      if(!cur||!cur.heard){ if(cur) cur.end('code typed, no voice'); else cancelRec=true; wrong(); log('code right but no card: shaking'); return; }   // nothing said: shake at once
       log('code right: waiting up to 3 s for the check'); const t0=Date.now();
-      const w=setInterval(()=>{ if(setOk&&(settled||!done)){ clearInterval(w); go(); } else if((!busy&&(!done||settled))||Date.now()-t0>3000){ clearInterval(w); show(); log('no card yet: shaking'); } },120); return; }
+      const w=setInterval(()=>{ if(setOk&&(settled||!done)){ clearInterval(w); go(); } else if((!busy&&(!done||settled))||Date.now()-t0>3000){ clearInterval(w); wrong(); log('no card yet: shaking'); } },120); return; }
     if(code==='123456'&&done&&!settled){ code=''; log('code right: card is being set, opening in a moment');   // heard, request still on its way
-      const w=setInterval(()=>{ if(settled){ clearInterval(w); if(setOk) go(); else { show(); log('card could not be set'); } } },150); return; }
+      const w=setInterval(()=>{ if(settled){ clearInterval(w); if(setOk) go(); else { wrong(); log('card could not be set'); } } },150); return; }
     if(code==='123456') log('code right but no card heard yet: shaking');
-    code=''; setTimeout(()=>{ $('dots').classList.add('shake'); setTimeout(()=>{ $('dots').classList.remove('shake'); show(); },380); },150); });
+    wrong(); });
 }
 else if(FAKE){ $('pw').hidden=true; $('fake').hidden=false; $('fake').addEventListener('click',()=>{ $('fake').textContent='\u2022\u2022\u2022\u2022\u2022\u2022'; $('fake').style.color='#1c1c1e'; listen(); }); }
 else $('pw').addEventListener('touchstart',listen,{passive:true});
