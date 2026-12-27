@@ -26,9 +26,16 @@ a{color:var(--dim)}
   <form id="gateform"><label for="gatekey">Passcode</label><input id="gatekey" type="password" autocomplete="current-password"><button class="go">Open</button></form>
   <p class="msg" id="gatemsg"></p>
 </div>
+<style>.kind{border:0;padding:0;margin:14px 0 0}.kind legend{font-weight:600;margin-bottom:4px}.kind .tick{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}.kind input{width:20px;height:20px;margin:2px 0 0}.playing{margin:0 0 10px}</style>
 <main id="panel" hidden>
   <h1>New show clip</h1>
+  <p class="playing" id="playing"></p>
+  <button class="ghost" id="usedef" style="width:100%;margin-bottom:6px" hidden>Play my default now</button>
   <form id="up">
+    <fieldset class="kind"><legend>This clip is for</legend>
+      <label class="tick"><input type="radio" name="kind" value="show" checked> Tonight's show <small>(plays until 6 AM tomorrow, then your default comes back)</small></label>
+      <label class="tick"><input type="radio" name="kind" value="default"> My default <small>(plays whenever there's no show clip; replaces your old default)</small></label>
+    </fieldset>
     <label for="clip">Your clip (the double reveal)</label>
     <input id="clip" type="file" accept="video/*" required>
     <label for="callouts">Spoken callouts <small>(optional)</small></label>
@@ -71,9 +78,15 @@ document.addEventListener('visibilitychange',()=>{
   if(navigator.wakeLock) navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{});
 });
 window.addEventListener('beforeunload',e=>{ if(busy){ e.preventDefault(); e.returnValue=''; } });
-const STAGES={uploading:'Uploading…',queued:'Waiting for a renderer…',preparing:'Finding your card…',rendering:'Making the card videos',ready:'Ready. /live shows the new clip.',error:'Something went wrong'};
+const asDefault=()=>document.querySelector('input[name=kind]:checked').value==='default';
+const when=t=>new Date(t).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
+$('usedef').addEventListener('click',async()=>{ try{ await Joker.call('/admin/usedefault',{json:{}}); $('msg').textContent='Your default is playing now.'; }catch(e){ $('msg').textContent='Could not switch: '+e.message; } refresh().catch(()=>{}); });
+const STAGES={uploading:'Uploading…',queued:'Waiting for a renderer…',preparing:'Finding your card…',rendering:'Making the card videos',ready:'Ready.',error:'Something went wrong'};
 async function refresh(){
-  const s=await Joker.call('/admin/status'); const p=s.pending;
+  const s=await Joker.call('/admin/status'); const p=s.pending; const pl=s.playing||{};
+  $('playing').textContent=pl.kind==='show'?('Playing now: your show clip'+(pl.until?', until '+when(pl.until)+'.':'.')+(pl.hasDefault?' Then your default.':' No default yet.'))
+    :pl.kind==='default'?'Playing now: your default.':'Nothing to play yet. Upload a clip.';
+  $('usedef').hidden=!(pl.kind==='show'&&pl.hasDefault);
   if(!$('after').value&&!$('after').dataset.touched) $('after').value=s.afterText||'';
   const running=!!p&&!['ready','error'].includes(p.stage);
   $('remake').hidden=!s.kept; $('remakebtn').disabled=running||busy;
@@ -96,7 +109,7 @@ function suitOrder(){
 $('remakebtn').addEventListener('click',async()=>{
   if(busy) return; const suits=suitOrder(); if(suits===false) return;
   $('msg').classList.remove('err'); $('remakebtn').disabled=true; $('msg').textContent='Starting…';
-  try{ await Joker.call('/admin/rerender',{json:{quick:$('quick').checked,suits,voice:$('voice').checked}}); $('msg').textContent='Making the videos again from your last clip.'; sampleId=null; }
+  try{ await Joker.call('/admin/rerender',{json:{quick:$('quick').checked,suits,voice:$('voice').checked,asDefault:asDefault()}}); $('msg').textContent='Making the videos again from your last clip.'; sampleId=null; }
   catch(e){ $('msg').classList.add('err'); $('msg').textContent='Could not start: '+e.message; }
   refresh().catch(()=>{});
 });
@@ -112,7 +125,7 @@ $('up').addEventListener('submit',async e=>{
   try{
     const CH=4*1024*1024,   // small parts survive a patchy phone connection
           n=f=>f?Math.ceil(f.size/CH):0;
-    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call),quick:$('quick').checked,suits}});
+    const {id}=await Joker.call('/admin/upload',{json:{afterText:$('after').value,clipParts:n(clip),calloutParts:n(call),quick:$('quick').checked,suits,asDefault:asDefault()}});
     const total=n(clip)+n(call); let sent=0;
     for(const [kind,f] of [['clip',clip],['callouts',call]]){
       if(!f) continue;
