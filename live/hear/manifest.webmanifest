@@ -1,13 +1,13 @@
 {
-  "name": "Passcode",
-  "short_name": "Passcode",
+  "name": "Lux Narayan",
+  "short_name": "Lux Narayan",
   "start_url": "/live/hear/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f2f2f7",
   "theme_color": "#f2f2f7",
   "icons": [
-    { "src": "/live/hear/icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/live/hear/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/live/hear/icon-180.png?v=2", "sizes": "180x180", "type": "image/png" },
+    { "src": "/live/hear/icon-512.png?v=2", "sizes": "512x512", "type": "image/png" }
   ]
 }
