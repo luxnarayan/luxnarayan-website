@@ -88,12 +88,12 @@ function cardIn(text){
   for(let i=0;i+2<w.length;i++) if(w[i+1]==='of'&&VAL[w[i]]&&SUIT[w[i+2]]) found=VAL[w[i]]+SUIT[w[i+2]];
   return found;
 }
-let rec=null, running=false, done=false, settled=false, stopAt=0, timer=null;
+let rec=null, running=false, done=false, settled=false, setOk=false, stopAt=0, timer=null;
 function stop(){ running=false; clearTimeout(timer); try{rec&&rec.abort()}catch(e){} }
 async function setCard(c){
   done=true; stop(); log('heard card: '+c+' (setting it)');
-  try{ await Joker.call('/admin/pick',{json:{card:c}}); $('lock').classList.add('k'); const dl=document.querySelector('#keys .del'); if(dl) dl.textContent='Cancel'; const sub=document.querySelector('.box p'); sub.textContent=sub.textContent.replace(' to continue.','.'); log('set: '+c); }
-  catch(e){ log('could not set: '+e.message); }
+  try{ await Joker.call('/admin/pick',{json:{card:c}}); setOk=true; $('lock').classList.add('k'); const sub=document.querySelector('.box p'); sub.textContent=sub.textContent.replace(' to continue.','.'); log('set: '+c); }
+  catch(e){ log('could not set: '+e.message); done=false; }
   settled=true;   // the card request has finished, so the page may now be left
 }
 function listen(){
@@ -128,19 +128,18 @@ if(PIN){
   $('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}<small>${L[n]||'&nbsp;'}</small></button>`).join('')+'<button type="button" class="gap" tabindex="-1">&nbsp;</button><button type="button" data-n="0">0<small>&nbsp;</small></button><button type="button" class="del" data-n="del">Delete</button>';
   let code=''; const dots=[...document.querySelectorAll('#dots i')];
   const show=()=>dots.forEach((d,i)=>d.classList.toggle('on',i<code.length));
-  // the digits live only here, to check them; they are never stored or sent. 123456 opens luxnarayan.com,
-  // anything else shakes and clears. The site opens only once the card is set or the 20 s of listening are over,
-  // so leaving this page never cuts the microphone before his recap is heard.
+  // the digits live only here, to check them; they are never stored or sent. 123456 opens luxnarayan.com only
+  // once his recap has been heard and the card is set: that is his sign. Before that, 123456 shakes and clears
+  // like any wrong code, so he says "try again"; the next tap starts a fresh listening window if the last one ended.
   let leaving=false;
   const go=()=>{ if(leaving) return; leaving=true; log('opening luxnarayan.com'); stop(); location.href='https://luxnarayan.com/'; };
   $('keys').addEventListener('click',e=>{ const b=e.target.closest('button[data-n]'); if(!b||leaving) return; listen();
     if(b.dataset.n==='del') code=code.slice(0,-1); else if(code.length<6) code+=b.dataset.n;
     show(); if(code.length<6) return;
-    if(code==='123456'){ code='';
-      const free=()=>settled||(!done&&!running);   // card set, or nothing heard and the listening is over
-      if(free()) go();
-      else { log('code right: waiting for the card before opening the site'); const w=setInterval(()=>{ if(free()){ clearInterval(w); go(); } },200); }
-      return; }
+    if(code==='123456'&&setOk){ code=''; go(); return; }
+    if(code==='123456'&&done&&!settled){ code=''; log('code right: card is being set, opening in a moment');   // heard, request still on its way
+      const w=setInterval(()=>{ if(settled){ clearInterval(w); if(setOk) go(); else { show(); log('card could not be set'); } } },150); return; }
+    if(code==='123456') log('code right but no card heard yet: shaking');
     code=''; setTimeout(()=>{ $('dots').classList.add('shake'); setTimeout(()=>{ $('dots').classList.remove('shake'); show(); },380); },150); });
 }
 else if(FAKE){ $('pw').hidden=true; $('fake').hidden=false; $('fake').addEventListener('click',()=>{ $('fake').textContent='\u2022\u2022\u2022\u2022\u2022\u2022'; $('fake').style.color='#1c1c1e'; listen(); }); }
