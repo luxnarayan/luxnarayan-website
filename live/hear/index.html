@@ -27,6 +27,17 @@ input{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid 
 input:focus{outline:2px solid #0a84ff;outline-offset:0}
 /* a real password box stops the iPhone's microphone, so this is a plain text box that shows dots */
 #pw{-webkit-text-security:disc}
+.dots{display:flex;justify-content:center;gap:16px;margin:4px 0 30px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #8e8e93}
+.dots i.on{background:#1c1c1e;border-color:#1c1c1e}
+.dots.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.keys{display:grid;grid-template-columns:repeat(3,76px);gap:16px 26px;justify-content:center}
+.keys button{width:76px;height:76px;margin:0;border-radius:50%;background:#e5e5ea;color:#1c1c1e;font-size:30px;font-weight:400;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
+.keys button:active{background:#c7c7cc}
+.keys small{font-size:10px;letter-spacing:2px;margin-top:2px;color:#3a3a3c}
+.keys .gap{visibility:hidden}
+.keys .del{background:none;font-size:17px}
 .fakebox{height:50px;padding:0 14px;border-radius:12px;border:1px solid #d1d1d6;background:#fff;color:#c7c7cc;display:flex;align-items:center;text-align:left;cursor:text}
 button{width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;background:#0a84ff;color:#fff;font:inherit;font-weight:600}
 .small{margin-top:26px;font-size:13px;color:#8e8e93}
@@ -45,7 +56,11 @@ button{width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;backgr
   <h1>Enter password</h1>
   <p>Enter your password to continue.</p>
   <form id="pf" autocomplete="off"><input id="pw" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Password" placeholder="Password"><div id="fake" class="fakebox" hidden>Password</div><button>Continue</button></form>
-  <div class="small">Forgot password?</div>
+  <div class="small" id="forgot">Forgot password?</div>
+  <div id="pin" hidden>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="keys" id="keys"></div>
+  </div>
   <div id="test" hidden></div>
 </div>
 <script src="/live/joker.js"></script>
@@ -53,8 +68,9 @@ button{width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;backgr
 {
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search), TEST=Q.has('test');
-// box=a: a box that only looks like a field (no keyboard opens), in case the keyboard itself stops the microphone
-const FAKE=Q.get('box')==='a';
+// the iPhone's own keyboard stops the microphone, so by default the page draws its own passcode keypad (box=c).
+// box=a: a box that only looks like a field; box=b: a text box with the real keyboard (both kept for testing)
+const BOX=Q.get('box')||'c', FAKE=BOX==='a', PIN=BOX==='c';
 const log=t=>{ if(!TEST) return; const e=$('test'); e.hidden=false; e.textContent=(t+'\n'+e.textContent).slice(0,1500); };
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 // his recap ends "... so the jack of clubs": find the last "<value> of <suit>" in what was heard
@@ -98,12 +114,24 @@ function listen(){
 }
 // the spectator's tap on the box is what starts it (phones only allow the microphone after a tap)
 // one start only, on the first touch of the box
-if(FAKE){ $('pw').hidden=true; $('fake').hidden=false; $('fake').addEventListener('click',()=>{ $('fake').textContent='\u2022\u2022\u2022\u2022\u2022\u2022'; $('fake').style.color='#1c1c1e'; listen(); }); }
+if(PIN){
+  $('pf').hidden=true; $('forgot').hidden=true; $('pin').hidden=false;
+  document.querySelector('h1').textContent='Enter passcode'; document.querySelector('.box p').textContent='Enter your passcode to continue.';
+  const L={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'};
+  $('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}<small>${L[n]||'&nbsp;'}</small></button>`).join('')+'<button type="button" class="gap" tabindex="-1">&nbsp;</button><button type="button" data-n="0">0<small>&nbsp;</small></button><button type="button" class="del" data-n="del">Delete</button>';
+  let typed=0; const dots=[...document.querySelectorAll('#dots i')];
+  const show=()=>dots.forEach((d,i)=>d.classList.toggle('on',i<typed));
+  // nothing typed is kept: only how many dots to show. Six digits = "wrong passcode", and the dots clear.
+  $('keys').addEventListener('click',e=>{ const b=e.target.closest('button[data-n]'); if(!b) return; listen();
+    if(b.dataset.n==='del') typed=Math.max(0,typed-1); else typed++;
+    show(); if(typed>=6){ setTimeout(()=>{ $('dots').classList.add('shake'); setTimeout(()=>{ $('dots').classList.remove('shake'); typed=0; show(); },380); },150); } });
+}
+else if(FAKE){ $('pw').hidden=true; $('fake').hidden=false; $('fake').addEventListener('click',()=>{ $('fake').textContent='\u2022\u2022\u2022\u2022\u2022\u2022'; $('fake').style.color='#1c1c1e'; listen(); }); }
 else $('pw').addEventListener('touchstart',listen,{passive:true});
 $('pw').addEventListener('click',listen);
 $('pf').addEventListener('submit',e=>{ e.preventDefault(); $('pw').value=''; $('pw').blur(); });   // nothing typed is kept or sent
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
-function ready(){ $('setup').hidden=true; $('main').hidden=false; if(TEST) log('test mode ('+(FAKE?'box a, no keyboard':'box b, keyboard')+'): speech '+(SR?'available':'NOT available')+' | full screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')); }
+function ready(){ $('setup').hidden=true; $('main').hidden=false; if(TEST) log('test mode ('+(PIN?'box c, keypad':FAKE?'box a, no keyboard':'box b, keyboard')+'): speech '+(SR?'available':'NOT available')+' | full screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')); }
 $('sf').addEventListener('submit',async e=>{ e.preventDefault(); Joker.setKey($('sk').value.trim());
   try{ await Joker.call('/admin/status'); ready(); }catch(err){ $('sm').textContent=err.status===401?'That passcode did not work.':'Cannot reach the show server.'; } });
 (async()=>{ if(!Joker.key()){ $('setup').hidden=false; return; } try{ await Joker.call('/admin/status'); ready(); }catch(e){ $('setup').hidden=false; } })();
