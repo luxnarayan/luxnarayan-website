@@ -126,7 +126,7 @@ if(Q.has('look')) document.body.classList.add('gone');
   qi.addEventListener('blur',()=>setTimeout(lift,50));
   f.addEventListener('submit',e=>{ e.preventDefault(); let t=qi.value.trim(); if(!t) return;
     t=t.replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/$/,'');
-    qi.blur(); qi.hidden=true; qt.textContent=t; qt.hidden=false; f.querySelector('.mag').style.visibility='hidden'; f.querySelector('.mic').hidden=true; f.querySelector('.x').hidden=false;
+    qi.blur(); qi.hidden=true; qt.textContent=t; qt.hidden=false; f.querySelector('.mag').style.visibility='hidden'; f.querySelector('.mic').style.display='none'; f.querySelector('.x').removeAttribute('hidden');
     sf.classList.add('load'); qp.style.opacity='1';
     const steps=[[150,8],[700,18],[1600,26],[3200,31],[6500,34],[12000,36],[25000,37]];
     for(const [ms,w] of steps) setTimeout(()=>{ qp.style.transition=ms>3000?'width 4s linear,opacity .2s':'width .4s linear,opacity .2s'; qp.style.width=w+'%'; },ms); });
