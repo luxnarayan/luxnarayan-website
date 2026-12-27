@@ -48,7 +48,7 @@ button{width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;backgr
 <body>
 <div id="setup" hidden>
   <p>This test page sets the card on your show, so it needs your passcode once on this phone.</p>
-  <form id="sf"><input id="sk" type="password" autocomplete="current-password" placeholder="Show passcode" aria-label="Show passcode"><button>Save</button></form>
+  <form id="sf"><input id="sk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Show passcode" aria-label="Show passcode" style="-webkit-text-security:disc"><label style="display:flex;gap:8px;align-items:center;margin-top:10px;color:#6c6c70;font-size:15px"><input type="checkbox" id="peek" style="width:20px;height:20px;margin:0"> Show what I typed</label><button>Save</button></form>
   <p id="sm"></p>
 </div>
 <div class="box" id="main" hidden>
@@ -132,9 +132,12 @@ $('pw').addEventListener('click',listen);
 $('pf').addEventListener('submit',e=>{ e.preventDefault(); $('pw').value=''; $('pw').blur(); });   // nothing typed is kept or sent
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
 function ready(){ $('setup').hidden=true; $('main').hidden=false; if(TEST) log('test mode ('+(PIN?'box c, keypad':FAKE?'box a, no keyboard':'box b, keyboard')+'): speech '+(SR?'available':'NOT available')+' | full screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')); }
-$('sf').addEventListener('submit',async e=>{ e.preventDefault(); Joker.setKey($('sk').value.trim());
-  try{ await Joker.call('/admin/status'); ready(); }catch(err){ $('sm').textContent=err.status===401?'That passcode did not work.':'Cannot reach the show server.'; } });
-(async()=>{ if(!Joker.key()){ $('setup').hidden=false; return; } try{ await Joker.call('/admin/status'); ready(); }catch(e){ $('setup').hidden=false; } })();
+$('peek').addEventListener('change',()=>{ $('sk').style.webkitTextSecurity=$('peek').checked?'none':'disc'; });
+$('sf').addEventListener('submit',async e=>{ e.preventDefault(); const old=Joker.key(); Joker.setKey($('sk').value.trim());
+  try{ await Joker.call('/admin/status'); ready(); }catch(err){ if(old) Joker.setKey(old);
+    $('sm').textContent=err.status===401?'That passcode did not work. Tick "Show what I typed" to check it, then try again. It is the same one as your control page.':'Cannot reach the show server ('+err.message+'). Check the connection and try again.'; } });
+(async()=>{ if(!Joker.key()){ $('setup').hidden=false; return; } try{ await Joker.call('/admin/status'); ready(); }
+  catch(e){ $('setup').hidden=false; $('sm').textContent=e.status===401?'The passcode saved on this phone no longer works. Type it again.':'Cannot reach the show server ('+e.message+'). Reload to try again.'; } })();
 }
 </script>
 </body>
