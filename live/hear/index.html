@@ -9,7 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Password">
+<meta name="apple-mobile-web-app-title" content="Passcode">
+<link rel="manifest" href="/live/hear/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/live/hear/icon-180.png">
 <meta name="theme-color" content="#f2f2f7">
 <style>
 /* Close-up test (Dec 27): a plain password screen on his own phone. A tap on the box quietly listens for his
@@ -67,7 +69,9 @@ button{width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;backgr
 <script>
 {
 const $=id=>document.getElementById(id);
-const Q=new URLSearchParams(location.search), TEST=Q.has('test');
+const Q=new URLSearchParams(location.search);
+// test log: ?test=1 in the browser, or (from the Home Screen, where there is no address bar) three quick taps on the lock
+let TEST=Q.has('test'); try{ if(localStorage.getItem('hear-test')==='1') TEST=true; }catch(e){}
 // the iPhone's own keyboard stops the microphone, so by default the page draws its own passcode keypad (box=c).
 // box=a: a box that only looks like a field; box=b: a text box with the real keyboard (both kept for testing)
 const BOX=Q.get('box')||'c', FAKE=BOX==='a', PIN=BOX==='c';
@@ -142,6 +146,9 @@ else $('pw').addEventListener('touchstart',listen,{passive:true});
 $('pw').addEventListener('click',listen);
 $('pf').addEventListener('submit',e=>{ e.preventDefault(); $('pw').value=''; $('pw').blur(); });   // nothing typed is kept or sent
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
+// three quick taps on the lock switch the test log on or off (remembered on this phone)
+let ltaps=[]; $('lock').addEventListener('click',()=>{ const t=Date.now(); ltaps=ltaps.filter(x=>t-x<1000); ltaps.push(t);
+  if(ltaps.length>=3){ ltaps=[]; TEST=!TEST; try{ localStorage.setItem('hear-test',TEST?'1':'0'); }catch(e){} $('test').hidden=!TEST; if(TEST) ready(); } });
 function ready(){ $('setup').hidden=true; $('main').hidden=false; if(TEST) log('test mode ('+(PIN?'box c, keypad':FAKE?'box a, no keyboard':'box b, keyboard')+'): speech '+(SR?'available':'NOT available')+' | full screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')); }
 $('peek').addEventListener('change',()=>{ $('sk').style.webkitTextSecurity=$('peek').checked?'none':'disc'; });
 $('sf').addEventListener('submit',async e=>{ e.preventDefault(); const old=Joker.key(); Joker.setKey($('sk').value.trim());
