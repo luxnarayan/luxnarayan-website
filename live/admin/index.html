@@ -62,9 +62,67 @@ a{color:var(--dim)}
     <div class="samples" id="samples" hidden></div>
     <p id="samplehint" hidden><small>Placement check, not three cards: the queen of hearts on your card at 3 moments of your second raise (early, middle, late). They look alike when you hold the card still. If the queen sits squarely on your card in all 3, the render is good.</small></p>
   </section>
+  <section id="offline" style="margin-top:28px">
+    <h2>Offline backup</h2>
+    <p><small>All 52 card videos and a screen page in one zip, for your laptop. It plays the trick with no internet. Download it again after each new clip.</small></p>
+    <label class="tick"><input type="radio" name="packset" value="default" checked> My default</label>
+    <label class="tick"><input type="radio" name="packset" value="show"> Tonight's show</label>
+    <button class="ghost" id="packbtn" style="width:100%;margin-top:12px">Download offline backup</button>
+    <div class="bar" id="packbar" hidden><i></i></div>
+    <p class="msg" id="packmsg"></p>
+  </section>
   <p style="margin-top:24px"><a href="/live/control/">Control panel</a> · <a href="/live/">Screen view</a></p>
 </main>
 <script src="/live/joker.js?v=6"></script>
+<script>
+// offline backup: fetch the pack list, download each file, and save them as one uncompressed zip (no libraries)
+{
+const $=id=>document.getElementById(id);
+const CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+const crc32=b=>{ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+function zip(files){   // files: [{name, data:Uint8Array}]
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0;
+  const d=new Date(), dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF, dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  for(const f of files){
+    const nm=enc.encode(f.name), c=crc32(f.data), n=f.data.length;
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,dt,true); h.setUint16(12,dd,true); h.setUint32(14,c,true); h.setUint32(18,n,true); h.setUint32(22,n,true); h.setUint16(26,nm.length,true); h.setUint16(28,0,true);
+    parts.push(h.buffer,nm,f.data);
+    const e=new DataView(new ArrayBuffer(46)); e.setUint32(0,0x02014b50,true); e.setUint16(4,20,true); e.setUint16(6,20,true); e.setUint16(8,0x0800,true); e.setUint16(10,0,true);
+    e.setUint16(12,dt,true); e.setUint16(14,dd,true); e.setUint32(16,c,true); e.setUint32(20,n,true); e.setUint32(24,n,true); e.setUint16(28,nm.length,true); e.setUint32(42,off,true);
+    central.push(e.buffer,nm); off+=30+nm.length+n;
+  }
+  const csz=central.reduce((a,b)=>a+(b.byteLength||b.length),0);
+  const z=new DataView(new ArrayBuffer(22)); z.setUint32(0,0x06054b50,true); z.setUint16(8,files.length,true); z.setUint16(10,files.length,true); z.setUint32(12,csz,true); z.setUint32(16,off,true);
+  return new Blob([...parts,...central,z.buffer],{type:'application/zip'});
+}
+async function grab(url,tries=3){ for(let i=1;;i++){ try{ const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return new Uint8Array(await r.arrayBuffer()); }catch(e){ if(i>=tries) throw e; await new Promise(r=>setTimeout(r,800*i)); } } }
+let packing=false;
+$('packbtn').addEventListener('click',async()=>{
+  if(packing) return; packing=true; const msg=t=>$('packmsg').textContent=t, bar=$('packbar'), fill=bar.querySelector('i');
+  const which=document.querySelector('input[name=packset]:checked').value;
+  try{
+    msg('Getting the list…'); const P=await Joker.call('/admin/pack?which='+which);
+    const enc=new TextEncoder(), files=[], top='offline-joker/', cards={}; const list=Object.entries(P.cards);
+    bar.hidden=false; let n=0, total=list.length+3;
+    const step=t=>{ n++; fill.style.width=Math.round(n/total*100)+'%'; msg(t); };
+    files.push({name:top+'media/poster.jpg',data:await grab(P.poster)}); step('Downloaded the opening frame.');
+    let teaser=null; try{ files.push({name:top+'media/teaser.mp4',data:await grab(P.teaser,2)}); teaser='media/teaser.mp4'; }catch(e){} step('Downloaded the opening seconds.');
+    let portrait=null; try{ files.push({name:top+'media/me.jpg',data:await grab('/assets/lux-portrait.jpg',2)}); portrait='media/me.jpg'; }catch(e){} step('Downloaded your photo.');
+    for(const [c,u] of list){ const f='cards/'+u.split('/').pop(); files.push({name:top+f,data:await grab(u)}); cards[c]=f; step('Downloaded card '+(n-2)+' of '+list.length+'…'); }
+    const made=new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(which==='show'?', tonight\'s show':', my default');
+    files.push({name:top+'pack.js',data:enc.encode('window.PACK='+JSON.stringify({made,which,cards,poster:'media/poster.jpg',teaser,portrait,afterText:P.afterText})+';\n')});
+    files.push({name:top+'Lux live.html',data:enc.encode(P.html)});
+    msg('Making the zip…'); await new Promise(r=>setTimeout(r,30));
+    const blob=zip(files), a=document.createElement('a'), d=new Date();
+    a.href=URL.createObjectURL(blob); a.download='offline-joker-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.zip'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    msg('Saved '+list.length+' cards ('+Math.round(blob.size/1048576)+' MB) to your Downloads. Unzip it and open "Lux live.html".');
+  }catch(e){ msg('That did not work: '+e.message+'. Nothing was saved, try again.'); }
+  packing=false;
+});
+}
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
